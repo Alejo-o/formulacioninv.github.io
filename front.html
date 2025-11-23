@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriVida - Comidas Saludables Personalizadas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>NutriVida</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#menus">Menús</a></li>
+                    <li><a href="#shopping-list">Lista de Mercado</a></li>
+                    <li><a href="#cuenta" class="btn-account">Mi Cuenta</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Comidas Saludables Personalizadas</h1>
+                <p>Nutrición adaptada a tus necesidades especiales</p>
+                
+                <!-- Buscador Avanzado -->
+                <div class="advanced-search">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Buscar receta por nombre o ingrediente...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    
+                    <div class="filters-row">
+                        <div class="filter-group">
+                            <label>Tipo de dieta:</label>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-diet="all">Todas</button>
+                        <button class="filter-btn" data-diet="diabetic">Diabética</button>
+                        <button class="filter-btn" data-diet="gluten-free">Sin Gluten</button>
+                        <button class="filter-btn" data-diet="vegan">Vegana</button>
+                        <button class="filter-btn" data-diet="low-sodium">Baja en Sodio</button>
+                        <button class="filter-btn" data-diet="keto">Keto</button>
+                                <button class="filter-btn" data-diet="high-protein">Alta Proteína</button>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>Categoría:</label>
+                            <select id="categoryFilter" class="filter-select">
+                                <option value="all">Todas</option>
+                                <option value="breakfast">Desayunos</option>
+                                <option value="lunch">Almuerzos</option>
+                                <option value="dinner">Cenas</option>
+                                <option value="salad">Ensaladas</option>
+                                <option value="soup">Sopas</option>
+                                <option value="bowl">Bowls</option>
+                                <option value="snack">Snacks</option>
+                                <option value="smoothie">Batidos</option>
+                                <option value="dessert">Postres</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>Tiempo máx. (min):</label>
+                            <select id="timeFilter" class="filter-select">
+                                <option value="all">Cualquiera</option>
+                                <option value="15">15 minutos</option>
+                                <option value="30">30 minutos</option>
+                                <option value="45">45 minutos</option>
+                                <option value="60">60 minutos</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>Calorías máx.:</label>
+                            <select id="caloriesFilter" class="filter-select">
+                                <option value="all">Cualquiera</option>
+                                <option value="250">250 cal</option>
+                                <option value="350">350 cal</option>
+                                <option value="450">450 cal</option>
+                                <option value="550">550 cal</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>Precio máx. (COP):</label>
+                            <select id="priceFilter" class="filter-select">
+                                <option value="all">Cualquiera</option>
+                                <option value="10000">$10.000</option>
+                                <option value="15000">$15.000</option>
+                                <option value="20000">$20.000</option>
+                                <option value="30000">$30.000</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn-clear-filters" id="clearFilters">Limpiar Filtros</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Menu Cards -->
+                <section class="menu-section" id="menus">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h2>Nuestros Menús Saludables</h2>
+                        <button class="btn-add-recipe" onclick="showAddRecipeModal()" style="background: #4a7c59; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease;">
+                            <i class="fas fa-plus"></i> Agregar Receta
+                        </button>
+                    </div>
+                    <p class="recipes-count" id="recipesCount">Cargando recetas...</p>
+                    <div class="menu-grid" id="menuGrid">
+                        <!-- Las recetas se cargan dinámicamente desde recipes-data.js -->
+                    </div>
+                </section>
+
+                <!-- Order Summary Sidebar -->
+                <aside class="order-summary">
+                    <div class="summary-card">
+                        <h3><i class="fas fa-shopping-cart"></i> Resumen del Pedido</h3>
+                        <div class="order-items" id="orderItems">
+                            <p class="empty-cart">Tu carrito está vacío</p>
+                        </div>
+                        <div class="order-total">
+                            <div class="total-line">
+                                <span>Subtotal:</span>
+                                <span id="subtotal">$0 COP</span>
+                            </div>
+                            <div class="total-line">
+                                <span>Envío:</span>
+                                <span id="shipping">$5.000 COP</span>
+                            </div>
+                            <div class="total-line total">
+                                <span>Total:</span>
+                                <span id="total">$5.000 COP</span>
+                            </div>
+                        </div>
+                        <button class="btn-order" onclick="handleOrder()">Hacer Pedido Saludable Ahora</button>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>¿Por qué elegir NutriVida?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-heart"></i>
+                    <h3>Salud Personalizada</h3>
+                    <p>Menús adaptados a tus necesidades médicas específicas</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Información Transparente</h3>
+                    <p>Valores nutricionales detallados y ingredientes claros</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-truck"></i>
+                    <h3>Entrega a Domicilio</h3>
+                    <p>Comidas frescas entregadas en tu hogar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping List Section -->
+    <section class="shopping-list-section" id="shopping-list">
+        <div class="container">
+            <h2>Lista de Mercado Automática</h2>
+            <p class="section-subtitle">Genera tu lista de mercado basada en las recetas seleccionadas</p>
+            
+            <div class="shopping-list-container">
+                <div class="shopping-list-actions">
+                    <button class="btn-generate-list" id="generateList">Generar Lista de Mercado</button>
+                    <button class="btn-print-list" id="printList"><i class="fas fa-print"></i> Imprimir</button>
+                    <button class="btn-export-list" id="exportList"><i class="fas fa-download"></i> Exportar PDF</button>
+                </div>
+                
+                <div class="shopping-list-content" id="shoppingListContent">
+                    <div class="empty-shopping-list">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Agrega recetas a tu carrito para generar la lista de mercado automática</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>NutriVida</h3>
+                    <p>Tu salud es nuestra prioridad</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="#menus">Menús</a></li>
+                        <li><a href="#shopping-list">Lista de Mercado</a></li>
+                        <li><a href="#cuenta">Mi Cuenta</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Información</h4>
+                    <p><i class="fas fa-leaf"></i> Nutrición saludable</p>
+                    <p><i class="fas fa-heart"></i> Tu bienestar es nuestra prioridad</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Información Nutricional -->
+    <div class="modal" id="nutritionModal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modalContent">
+                <!-- El contenido se llena dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Registro de Usuario -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content modal-register">
+            <span class="modal-close" onclick="closeRegisterModal()">&times;</span>
+            <h2><i class="fas fa-user-plus"></i> Registro de Usuario</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="regName">Nombre completo <span class="required">*</span></label>
+                    <input type="text" id="regName" name="name" required placeholder="Solo letras">
+                    <span class="error-message" id="nameError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Correo electrónico <span class="required">*</span></label>
+                    <input type="email" id="regEmail" name="email" required placeholder="ejemplo@correo.com">
+                    <span class="error-message" id="emailError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="regPhone">Número de celular <span class="required">*</span></label>
+                    <input type="tel" id="regPhone" name="phone" required placeholder="Solo números">
+                    <span class="error-message" id="phoneError"></span>
+                </div>
+                <button type="submit" class="btn-register">Registrarse</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Factura -->
+    <div class="modal" id="invoiceModal">
+        <div class="modal-content modal-invoice">
+            <span class="modal-close" onclick="closeInvoiceModal()">&times;</span>
+            <div id="invoiceContent">
+                <!-- Contenido de factura se genera dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Personalizar Ingredientes -->
+    <div class="modal" id="customizeModal">
+        <div class="modal-content" style="max-width: 900px; max-height: 90vh; overflow-y: auto;">
+            <span class="modal-close" onclick="closeCustomizeModal()" style="cursor: pointer;">&times;</span>
+            <h2><i class="fas fa-sliders-h"></i> Personalizar Ingredientes</h2>
+            <div id="customizeRecipeInfo" style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem;">
+                <h3 id="customizeRecipeName" style="color: #2d5a27; margin-bottom: 0.5rem;"></h3>
+                <p style="color: #666; margin: 0;"><strong>Precio base:</strong> <span id="customizeBasePrice"></span> COP</p>
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <h4 style="color: #2d5a27; margin-bottom: 1rem;"><i class="fas fa-list"></i> Ingredientes Actuales</h4>
+                <div id="currentIngredientsList" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <h4 style="color: #2d5a27; margin-bottom: 1rem;"><i class="fas fa-plus-circle"></i> Agregar Ingredientes Opcionales</h4>
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                    <input type="text" id="searchOptionalIngredient" placeholder="Buscar ingrediente..." style="flex: 1; padding: 0.75rem; border: 2px solid #e0e0e0; border-radius: 8px;">
+                    <button type="button" onclick="searchOptionalIngredients()" style="background: #4a7c59; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer;">
+                        <i class="fas fa-search"></i> Buscar
+                    </button>
+                </div>
+                <div id="optionalIngredientsList" style="display: flex; flex-direction: column; gap: 0.75rem; max-height: 200px; overflow-y: auto;">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+            
+            <div style="background: #e8f5e8; padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <p style="margin: 0; color: #666;"><strong>Precio Base:</strong> <span id="displayBasePrice"></span> COP</p>
+                        <p style="margin: 0.5rem 0 0 0; color: #666;"><strong>Modificaciones:</strong> <span id="displayModifications"></span> COP</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="margin: 0; font-size: 0.9rem; color: #666;">TOTAL</p>
+                        <p style="margin: 0; font-size: 1.5rem; font-weight: 700; color: #2d5a27;"><span id="displayTotalPrice"></span> COP</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 1rem;">
+                <button type="button" onclick="closeCustomizeModal()" style="flex: 1; background: #dc3545; color: white; border: none; padding: 1rem; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                    Cancelar
+                </button>
+                <button type="button" onclick="saveCustomizedRecipe()" style="flex: 1; background: #4a7c59; color: white; border: none; padding: 1rem; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                    <i class="fas fa-save"></i> Guardar y Agregar al Carrito
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar/Editar Receta -->
+    <div class="modal" id="recipeModal">
+        <div class="modal-content" style="max-width: 800px; max-height: 90vh; overflow-y: auto;">
+            <span class="modal-close" onclick="closeRecipeModal()" style="cursor: pointer;">&times;</span>
+            <h2 id="recipeModalTitle"><i class="fas fa-plus"></i> Agregar Nueva Receta</h2>
+            <form id="recipeForm" onsubmit="handleRecipeSubmit(event)">
+                <div class="form-group">
+                    <label>Nombre de la Receta <span class="required">*</span></label>
+                    <input type="text" id="recipeName" required placeholder="Ej: Ensalada de Quinoa">
+                </div>
+                
+                <div class="form-group">
+                    <label>Descripción <span class="required">*</span></label>
+                    <textarea id="recipeDescription" required rows="3" placeholder="Describe la receta..."></textarea>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>Categoría <span class="required">*</span></label>
+                        <select id="recipeCategory" required>
+                            <option value="">Seleccione...</option>
+                            <option value="breakfast">Desayuno</option>
+                            <option value="lunch">Almuerzo</option>
+                            <option value="dinner">Cena</option>
+                            <option value="salad">Ensalada</option>
+                            <option value="soup">Sopa</option>
+                            <option value="bowl">Bowl</option>
+                            <option value="snack">Snack</option>
+                            <option value="smoothie">Batido</option>
+                            <option value="dessert">Postre</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Tipo de Dieta <span class="required">*</span></label>
+                        <select id="recipeDiet" required multiple style="height: 100px;">
+                            <option value="vegan">Vegana</option>
+                            <option value="diabetic">Diabética</option>
+                            <option value="gluten-free">Sin Gluten</option>
+                            <option value="low-sodium">Baja en Sodio</option>
+                            <option value="keto">Keto</option>
+                            <option value="high-protein">Alta Proteína</option>
+                        </select>
+                        <small>Mantén presionado Ctrl/Cmd para seleccionar múltiples</small>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+                    <div class="form-group">
+                        <label>Calorías <span class="required">*</span></label>
+                        <input type="number" id="recipeCalories" required min="0" placeholder="280">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Tiempo (min) <span class="required">*</span></label>
+                        <input type="number" id="recipeTime" required min="1" placeholder="15">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Porciones <span class="required">*</span></label>
+                        <input type="number" id="recipeServings" required min="1" placeholder="2">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Precio (COP) <span class="required">*</span></label>
+                        <input type="number" id="recipePrice" required min="0" placeholder="8500">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>URL de Imagen</label>
+                    <input type="url" id="recipeImage" placeholder="https://ejemplo.com/imagen.jpg">
+                    <small>Deja vacío para usar imagen predeterminada</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Ingredientes (uno por línea) <span class="required">*</span></label>
+                    <textarea id="recipeIngredients" required rows="5" placeholder="Ejemplo:&#10;Avena en hojuelas - 1 taza - $3200 - D1, Ara"></textarea>
+                    <small>Formato: Nombre - Cantidad - Precio - Tienda (uno por línea)</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Preparación (un paso por línea) <span class="required">*</span></label>
+                    <textarea id="recipePreparation" required rows="5" placeholder="Ejemplo:&#10;1. Cocina la avena con agua&#10;2. Agrega los frutos rojos"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Beneficios (uno por línea)</label>
+                    <textarea id="recipeBenefits" rows="4" placeholder="Ejemplo:&#10;Alto en fibra&#10;Rico en antioxidantes"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Tiendas donde comprar</label>
+                    <input type="text" id="recipeStores" placeholder="D1, Ara, Éxito, Olímpica">
+                </div>
+                
+                <input type="hidden" id="recipeId">
+                <button type="submit" class="btn-register">Guardar Receta</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script de Recetas - Integrado directamente en el HTML -->
+    <script>
+        // Base de datos de usuarios registrados
+        let registeredUsers = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+        
+        // URLs de imágenes de comida saludable desde Unsplash
+        const foodImages = {
+            breakfast: [
+                'https://images.unsplash.com/photo-1551782450-17144efb9c50?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1484723091739-30a097b8f369?w=400&h=300&fit=crop'
+            ],
+            salad: [
+                'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop'
+            ],
+            lunch: [
+                'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop'
+            ],
+            dinner: [
+                'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1551782450-17144efb9c50?w=400&h=300&fit=crop'
+            ],
+            soup: [
+                'https://images.unsplash.com/photo-1547592166-23ac457cac69?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1551782450-17144efb9c50?w=400&h=300&fit=crop'
+            ],
+            bowl: [
+                'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop'
+            ],
+            snack: [
+                'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1484723091739-30a097b8f369?w=400&h=300&fit=crop'
+            ],
+            smoothie: [
+                'https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1484723091739-30a097b8f369?w=400&h=300&fit=crop'
+            ],
+            dessert: [
+                'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1484723091739-30a097b8f369?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&h=300&fit=crop'
+            ]
+        };
+        
+        function getRecipeImage(category, index) {
+            const images = foodImages[category] || foodImages.breakfast;
+            return images[index % images.length];
+        }
+        
+        // Base de datos de recetas integrada directamente (más de 60 recetas con imágenes de internet)
+        const recipesDatabase = [
+            // DESAYUNOS
+            { id: 1, name: "Avena con Frutos Rojos", category: "breakfast", diet: ["diabetic", "low-sodium"], image: getRecipeImage("breakfast", 0), description: "Deliciosa avena cocida con fresas frescas, arándanos silvestres y almendras tostadas. Un desayuno nutritivo y energético perfecto para comenzar el día con los nutrientes esenciales. La combinación de frutos rojos aporta antioxidantes naturales mientras que las almendras proporcionan grasas saludables y proteína vegetal.", calories: 280, time: 15, servings: 2, price: 8500, ingredients: [{ name: "Avena en hojuelas", amount: "1 taza", price: 3200, store: "D1, Ara, Éxito" }, { name: "Fresas", amount: "100g", price: 2500, store: "Plazas de mercado, Fruver" }, { name: "Arándanos", amount: "50g", price: 2800, store: "Éxito, Olímpica" }, { name: "Almendras", amount: "30g", price: 4500, store: "D1, Éxito" }], preparation: ["En una olla, cocina la avena con 2 tazas de agua durante 5 minutos", "Mientras tanto, lava y corta las fresas en rodajas", "Cuando la avena esté lista, retira del fuego y deja reposar 2 minutos", "Sirve en un bowl y agrega los frutos rojos y las almendras", "Adorna con un poco de canela en polvo (opcional)"], benefits: ["Alto en fibra - ayuda a regular el tránsito intestinal", "Bajo índice glicémico - ideal para control de glucosa", "Rico en antioxidantes - protege las células", "Bajo en sodio - apto para hipertensos"], stores: "D1, Ara, Éxito, Olímpica, Plazas de mercado" },
+            { id: 2, name: "Smoothie Verde Energético", category: "breakfast", diet: ["vegan", "low-sodium"], image: getRecipeImage("breakfast", 2), description: "Batido verde con espinacas, plátano, mango y semillas de chía", calories: 220, time: 10, servings: 1, price: 6800, ingredients: [{ name: "Espinacas frescas", amount: "1 taza", price: 1800, store: "Fruver, Plazas de mercado" }, { name: "Plátano", amount: "1 unidad", price: 800, store: "D1, Ara, Éxito" }, { name: "Mango", amount: "1/2 unidad", price: 1500, store: "Fruver, Éxito" }, { name: "Semillas de chía", amount: "1 cucharada", price: 2700, store: "Éxito, tiendas naturistas" }], preparation: ["Lava bien las espinacas y córtalas en trozos", "Pela y corta el plátano y el mango en cubos", "Coloca todos los ingredientes en la licuadora", "Agrega 1 taza de agua o leche de almendras", "Licúa durante 1 minuto hasta obtener consistencia suave", "Sirve inmediatamente y disfruta"], benefits: ["Rico en hierro - previene la anemia", "Alto contenido de vitamina C - fortalece el sistema inmunológico", "Rico en fibra - mejora la digestión", "Energía natural sin cafeína"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 3, name: "Tostadas de Aguacate y Huevo", category: "breakfast", diet: ["keto", "gluten-free"], image: "", description: "Pan sin gluten tostado con aguacate, huevo poché y tomates cherry", calories: 320, time: 12, servings: 2, price: 10200, ingredients: [{ name: "Pan sin gluten", amount: "2 rebanadas", price: 4500, store: "Éxito, tiendas especializadas" }, { name: "Aguacate", amount: "1 unidad", price: 4500, store: "D1, Ara, Éxito" }, { name: "Huevos", amount: "2 unidades", price: 1200, store: "D1, Ara, Éxito" }], preparation: ["Tuesta el pan sin gluten hasta que esté dorado", "Mientras tanto, machaca el aguacate con un poco de limón y sal", "En una olla con agua hirviendo, haz dos huevos poché (3 minutos)", "Unta el aguacate sobre las tostadas", "Coloca el huevo poché sobre cada tostada", "Decora con tomates cherry cortados por la mitad"], benefits: ["Alto en grasas saludables - ayuda a la salud cardiovascular", "Rico en proteína - ideal para mantener masa muscular", "Sin gluten - apto para celíacos", "Bajo en carbohidratos - perfecto para dieta keto"], stores: "D1, Ara, Éxito, Olímpica" },
+            { id: 4, name: "Yogur Griego con Granola Casera", category: "breakfast", diet: ["diabetic", "high-protein"], image: "", description: "Yogur griego natural con granola sin azúcar y frutos secos", calories: 250, time: 5, servings: 1, price: 8900, ingredients: [{ name: "Yogur griego natural", amount: "200g", price: 4200, store: "Éxito, Olímpica" }, { name: "Avena en hojuelas", amount: "30g", price: 1200, store: "D1, Ara" }, { name: "Nueces", amount: "20g", price: 3500, store: "Éxito, D1" }], preparation: ["En un bowl, coloca el yogur griego", "Prepara la granola: mezcla avena con nueces picadas y hornea 10 minutos a 180°C", "Agrega la granola sobre el yogur", "Decora con frutos rojos frescos"], benefits: ["Alto en proteína - 15g por porción", "Probióticos naturales - mejora la flora intestinal", "Bajo en azúcar - ideal para diabéticos", "Rico en calcio - fortalece huesos"], stores: "D1, Ara, Éxito, Olímpica" },
+            { id: 5, name: "Huevos Revueltos con Espinacas", category: "breakfast", diet: ["keto", "high-protein", "low-sodium"], image: "", description: "Huevos revueltos con espinacas frescas y queso bajo en grasa", calories: 280, time: 8, servings: 2, price: 7600, ingredients: [{ name: "Huevos", amount: "4 unidades", price: 2400, store: "D1, Ara, Éxito" }, { name: "Espinacas frescas", amount: "100g", price: 1800, store: "Fruver, Plazas" }, { name: "Queso bajo en grasa", amount: "50g", price: 3400, store: "Éxito, Olímpica" }], preparation: ["Lava y pica las espinacas", "Bate los huevos con un poco de sal (opcional) y pimienta", "En una sartén antiadherente, cocina las espinacas 2 minutos", "Agrega los huevos batidos y revuelve constantemente", "Cuando estén casi listos, agrega el queso rallado", "Sirve caliente"], benefits: ["Alta calidad proteica - aminoácidos esenciales", "Rico en hierro - previene anemia", "Bajo en carbohidratos - perfecto para keto", "Contiene luteína - salud visual"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 6, name: "Pancakes de Avena y Plátano", category: "breakfast", diet: ["gluten-free", "diabetic"], image: "", description: "Pancakes saludables sin harina, solo avena y plátano", calories: 310, time: 15, servings: 2, price: 7200, ingredients: [{ name: "Avena en hojuelas", amount: "1 taza", price: 3200, store: "D1, Ara, Éxito" }, { name: "Plátano maduro", amount: "1 unidad", price: 800, store: "D1, Ara" }, { name: "Huevos", amount: "2 unidades", price: 1200, store: "D1, Ara, Éxito" }, { name: "Miel (opcional)", amount: "1 cucharada", price: 2000, store: "D1, Éxito" }], preparation: ["Procesa la avena hasta convertirla en harina", "Mash el plátano hasta hacer puré", "Mezcla avena, plátano y huevos hasta formar masa", "Cocina en sartén antiadherente a fuego medio 2 minutos por lado", "Sirve con frutas frescas o miel"], benefits: ["Sin harina refinada - más nutritivo", "Alto en fibra - saciedad prolongada", "Naturalmente dulce - sin azúcar refinado", "Rico en potasio - regula presión arterial"], stores: "D1, Ara, Éxito, Olímpica" },
+            { id: 7, name: "Bowl de Acai con Toppings", category: "breakfast", diet: ["vegan", "low-sodium"], image: "", description: "Bowl de acai con frutas, granola y semillas", calories: 340, time: 10, servings: 1, price: 12400, ingredients: [{ name: "Polvo de acai", amount: "2 cucharadas", price: 8500, store: "Éxito, tiendas naturistas" }, { name: "Plátano", amount: "1/2 unidad", price: 400, store: "D1, Ara" }, { name: "Fresas", amount: "50g", price: 1250, store: "Fruver, Éxito" }, { name: "Granola", amount: "30g", price: 1800, store: "Éxito, Olímpica" }, { name: "Coco rallado", amount: "1 cucharada", price: 450, store: "D1, Éxito" }], preparation: ["Mezcla el polvo de acai con plátano congelado en licuadora", "Vierte en un bowl", "Decora con fresas, granola y coco rallado", "Agrega semillas de chía o girasol si deseas", "Sirve inmediatamente"], benefits: ["Superalimento - alta concentración de antioxidantes", "Rico en ácidos grasos omega - salud cardiovascular", "Bajo en calorías - ideal para control de peso", "Energía sostenida sin cafeína"], stores: "Éxito, tiendas naturistas, Olímpica" },
+            { id: 8, name: "Tortilla de Claras con Vegetales", category: "breakfast", diet: ["high-protein", "low-sodium", "keto"], image: "", description: "Tortilla de claras de huevo con pimientos, cebolla y champiñones", calories: 180, time: 12, servings: 2, price: 9400, ingredients: [{ name: "Claras de huevo", amount: "6 unidades", price: 3600, store: "Éxito, Olímpica" }, { name: "Pimientos rojos", amount: "1 unidad", price: 1800, store: "Fruver, D1" }, { name: "Cebolla", amount: "1/2 unidad", price: 500, store: "D1, Ara, Éxito" }, { name: "Champiñones", amount: "100g", price: 3500, store: "Éxito, Fruver" }], preparation: ["Pica todos los vegetales en cubos pequeños", "Saltea los vegetales en sartén 5 minutos", "Bate las claras de huevo", "Vierte sobre los vegetales y cocina a fuego bajo", "Voltea cuando la base esté dorada", "Sirve caliente"], benefits: ["Alto en proteína - 20g por porción", "Muy bajo en grasa - menos de 1g", "Bajo en calorías - ideal para perder peso", "Rico en vitaminas del complejo B"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 9, name: "Ensalada Mediterránea", category: "salad", diet: ["diabetic", "low-sodium", "gluten-free"], image: "", description: "Tomate, pepino, aceitunas, queso feta bajo en grasa", calories: 320, time: 15, servings: 2, price: 11200, ingredients: [{ name: "Tomates cherry", amount: "200g", price: 2400, store: "D1, Ara, Fruver" }, { name: "Pepino", amount: "1 unidad", price: 1200, store: "D1, Ara, Éxito" }, { name: "Aceitunas negras", amount: "50g", price: 2800, store: "Éxito, Olímpica" }, { name: "Queso feta bajo en grasa", amount: "100g", price: 4800, store: "Éxito, Olímpica" }], preparation: ["Lava y corta los tomates cherry por la mitad", "Corta el pepino en rodajas", "Mezcla tomates, pepino y aceitunas", "Agrega queso feta desmenuzado", "Aliña con aceite de oliva y orégano", "Refrigera 10 minutos antes de servir"], benefits: ["Baja en carbohidratos - ideal para diabéticos", "Rico en licopeno - protege contra enfermedades", "Alto en fibra - mejora digestión", "Bajo índice glicémico"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 10, name: "Ensalada César con Pollo", category: "salad", diet: ["high-protein", "keto", "gluten-free"], image: "", description: "Lechuga romana, pollo a la plancha, aderezo césar light", calories: 380, time: 20, servings: 2, price: 13600, ingredients: [{ name: "Lechuga romana", amount: "200g", price: 1800, store: "D1, Fruver, Éxito" }, { name: "Pechuga de pollo", amount: "300g", price: 7800, store: "D1, Ara, Éxito" }, { name: "Queso parmesano", amount: "50g", price: 3200, store: "Éxito, Olímpica" }, { name: "Aderezo césar light", amount: "4 cucharadas", price: 800, store: "Éxito, Olímpica" }], preparation: ["Cocina el pollo a la plancha 6 minutos por lado", "Deja reposar y corta en tiras", "Lava y corta la lechuga en trozos", "Mezcla la lechuga con el aderezo", "Agrega el pollo y queso parmesano", "Mezcla suavemente y sirve"], benefits: ["Alto en proteína - 35g por porción", "Rico en vitamina K - salud ósea", "Bajo en carbohidratos - perfecto para keto", "Saciante - control del apetito"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 11, name: "Ensalada de Quinoa y Vegetales", category: "salad", diet: ["vegan", "gluten-free", "high-protein"], image: "", description: "Quinoa cocida con pimientos, cebolla morada, maíz y frijoles negros", calories: 420, time: 25, servings: 3, price: 15800, ingredients: [{ name: "Quinoa", amount: "1 taza", price: 6800, store: "Éxito, tiendas naturistas" }, { name: "Pimientos rojos y amarillos", amount: "2 unidades", price: 3600, store: "Fruver, D1" }, { name: "Cebolla morada", amount: "1 unidad", price: 1000, store: "D1, Ara, Éxito" }, { name: "Frijoles negros cocidos", amount: "200g", price: 2800, store: "D1, Éxito" }, { name: "Maíz dulce", amount: "100g", price: 1600, store: "D1, Ara" }], preparation: ["Cocina la quinoa según instrucciones del paquete (15 minutos)", "Mientras tanto, corta los pimientos y cebolla en cubos", "Mezcla la quinoa cocida con todos los vegetales", "Agrega los frijoles negros y maíz", "Aliña con limón, aceite de oliva y cilantro", "Refrigera 30 minutos antes de servir"], benefits: ["Proteína completa - todos los aminoácidos esenciales", "Alto en fibra - 8g por porción", "Rico en hierro - previene anemia", "Sin gluten - apto para celíacos"], stores: "D1, Ara, Éxito, Olímpica, Fruver, tiendas naturistas" },
+            { id: 12, name: "Ensalada de Salmón Ahumado", category: "salad", diet: ["keto", "high-protein", "low-sodium"], image: "", description: "Rúcula, salmón ahumado, aguacate y aderezo de limón", calories: 350, time: 10, servings: 2, price: 22800, ingredients: [{ name: "Rúcula fresca", amount: "150g", price: 3200, store: "Éxito, Fruver" }, { name: "Salmón ahumado", amount: "150g", price: 16800, store: "Éxito, tiendas especializadas" }, { name: "Aguacate", amount: "1 unidad", price: 4500, store: "D1, Ara, Éxito" }, { name: "Aceite de oliva", amount: "2 cucharadas", price: 1800, store: "D1, Éxito" }, { name: "Limón", amount: "1 unidad", price: 500, store: "D1, Ara" }], preparation: ["Lava y seca la rúcula", "Corta el aguacate en rodajas", "Coloca la rúcula en el plato", "Agrega las rodajas de aguacate", "Coloca el salmón ahumado encima", "Aliña con aceite de oliva, jugo de limón y pimienta"], benefits: ["Rico en omega-3 - salud cardiovascular", "Alto en proteína - 28g por porción", "Rico en vitamina D - salud ósea", "Bajo en carbohidratos - perfecto para keto"], stores: "Éxito, Olímpica, tiendas especializadas" },
+            { id: 13, name: "Ensalada de Garbanzos y Espinacas", category: "salad", diet: ["vegan", "high-protein", "gluten-free"], image: "", description: "Garbanzos cocidos, espinacas frescas, tomates y aderezo de tahini", calories: 390, time: 15, servings: 3, price: 12800, ingredients: [{ name: "Garbanzos cocidos", amount: "400g", price: 3600, store: "D1, Ara, Éxito" }, { name: "Espinacas frescas", amount: "200g", price: 3600, store: "Fruver, Plazas" }, { name: "Tomates cherry", amount: "200g", price: 2400, store: "D1, Fruver" }, { name: "Tahini (pasta de sésamo)", amount: "2 cucharadas", price: 3200, store: "Éxito, tiendas naturistas" }], preparation: ["Escurre y enjuaga los garbanzos", "Lava las espinacas y córtalas", "Corta los tomates cherry por la mitad", "Mezcla garbanzos, espinacas y tomates", "Prepara aderezo: mezcla tahini con limón, agua y ajo", "Aliña la ensalada y mezcla bien"], benefits: ["Alto en proteína vegetal - 15g por porción", "Rico en hierro - previene anemia", "Alto en fibra - mejora digestión", "Rico en folato - salud cardiovascular"], stores: "D1, Ara, Éxito, Olímpica, Fruver, tiendas naturistas" },
+            { id: 14, name: "Ensalada Caprese Light", category: "salad", diet: ["low-sodium", "keto", "gluten-free"], image: "", description: "Tomates, mozzarella baja en grasa, albahaca fresca", calories: 240, time: 10, servings: 2, price: 10200, ingredients: [{ name: "Tomates", amount: "300g", price: 3600, store: "D1, Fruver, Éxito" }, { name: "Mozzarella baja en grasa", amount: "200g", price: 5400, store: "Éxito, Olímpica" }, { name: "Albahaca fresca", amount: "20g", price: 1200, store: "Fruver, Éxito" }], preparation: ["Corta los tomates en rodajas gruesas", "Corta la mozzarella en rodajas", "Alterna tomate y mozzarella en el plato", "Esparce hojas de albahaca fresca", "Aliña con aceite de oliva y pimienta negra", "Sirve inmediatamente"], benefits: ["Bajo en calorías - ideal para control de peso", "Rico en licopeno - antioxidante potente", "Bueno para huesos - rico en calcio", "Bajo en sodio - apto para hipertensos"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 15, name: "Ensalada de Atún y Aguacate", category: "salad", diet: ["high-protein", "keto", "low-sodium"], image: "", description: "Atún en agua, aguacate, lechuga y aderezo de yogur", calories: 310, time: 12, servings: 2, price: 11800, ingredients: [{ name: "Atún en agua", amount: "2 latas", price: 5600, store: "D1, Ara, Éxito" }, { name: "Aguacate", amount: "1 unidad", price: 4500, store: "D1, Ara, Éxito" }, { name: "Lechuga", amount: "150g", price: 1200, store: "D1, Fruver" }, { name: "Yogur griego", amount: "4 cucharadas", price: 1500, store: "Éxito, Olímpica" }], preparation: ["Escurre el atún y desmenuza", "Corta el aguacate en cubos", "Lava y corta la lechuga", "Mezcla atún con yogur griego y limón", "Coloca la lechuga en el plato", "Agrega el atún y aguacate encima"], benefits: ["Alto en proteína - 30g por porción", "Rico en omega-3 - salud cardiovascular", "Bajo en grasa - menos de 5g", "Rico en vitamina B12 - energía"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 16, name: "Ensalada de Lentejas y Verduras", category: "salad", diet: ["vegan", "high-protein", "gluten-free", "diabetic"], image: "", description: "Lentejas cocidas, zanahoria, apio, cebolla y perejil", calories: 380, time: 30, servings: 4, price: 9800, ingredients: [{ name: "Lentejas", amount: "1 taza", price: 3200, store: "D1, Ara, Éxito" }, { name: "Zanahorias", amount: "2 unidades", price: 1200, store: "D1, Ara, Éxito" }, { name: "Apio", amount: "2 tallos", price: 800, store: "D1, Fruver, Éxito" }, { name: "Cebolla", amount: "1 unidad", price: 1000, store: "D1, Ara" }, { name: "Perejil fresco", amount: "30g", price: 600, store: "Fruver, D1" }, { name: "Aceite de oliva", amount: "3 cucharadas", price: 2000, store: "D1, Éxito" }], preparation: ["Cocina las lentejas hasta que estén tiernas (20 minutos)", "Deja enfriar completamente", "Corta zanahoria, apio y cebolla en cubos pequeños", "Pica el perejil finamente", "Mezcla todo con las lentejas", "Aliña con aceite de oliva, vinagre y sal al gusto"], benefits: ["Alto en proteína vegetal - 18g por porción", "Rico en hierro - previene anemia", "Alto en fibra - 16g por porción", "Bajo índice glicémico - ideal para diabéticos"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            
+            // ALMUERZOS
+            { id: 17, name: "Pollo a la Plancha con Arroz Integral", category: "lunch", diet: ["high-protein", "gluten-free", "low-sodium"], image: "", description: "Pechuga de pollo, arroz integral, vegetales al vapor", calories: 380, time: 30, servings: 2, price: 12400, ingredients: [{ name: "Pechuga de pollo", amount: "400g", price: 10400, store: "D1, Ara, Éxito" }, { name: "Arroz integral", amount: "1 taza", price: 3200, store: "D1, Ara, Éxito" }, { name: "Brócoli", amount: "200g", price: 2400, store: "Fruver, D1, Éxito" }, { name: "Zanahorias", amount: "2 unidades", price: 1200, store: "D1, Ara" }], preparation: ["Marina el pollo con hierbas y limón 15 minutos", "Cocina el arroz integral según instrucciones (35 minutos)", "Cocina el pollo a la plancha 6 minutos por lado", "Al vapor, cocina brócoli y zanahorias 8 minutos", "Sirve el pollo sobre el arroz con vegetales"], benefits: ["Alto en proteína - 40g por porción", "Complejo de carbohidratos - energía sostenida", "Rico en fibra - 5g por porción", "Bajo en grasa saturada"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 18, name: "Salmón al Horno con Vegetales", category: "lunch", diet: ["keto", "low-sodium", "high-protein"], image: "", description: "Salmón fresco, brócoli, batata, hierbas frescas", calories: 420, time: 35, servings: 2, price: 26800, ingredients: [{ name: "Salmón fresco", amount: "400g", price: 22800, store: "Éxito, pescaderías" }, { name: "Brócoli", amount: "200g", price: 2400, store: "Fruver, D1" }, { name: "Batata", amount: "2 unidades", price: 1600, store: "D1, Ara, Fruver" }], preparation: ["Precalienta el horno a 200°C", "Sazona el salmón con hierbas y limón", "Corta la batata en rodajas", "Coloca salmón y vegetales en bandeja", "Hornea 20 minutos", "Sirve caliente"], benefits: ["Rico en omega-3 - 2.5g por porción", "Alto en proteína - 38g", "Rico en vitamina D - salud ósea", "Antiinflamatorio natural"], stores: "Éxito, pescaderías locales, Olímpica" },
+            { id: 19, name: "Bowl de Quinoa Vegano", category: "lunch", diet: ["vegan", "gluten-free", "high-protein"], image: "", description: "Quinoa, aguacate, garbanzos, espinacas, semillas", calories: 450, time: 25, servings: 2, price: 16200, ingredients: [{ name: "Quinoa", amount: "1 taza", price: 6800, store: "Éxito, tiendas naturistas" }, { name: "Aguacate", amount: "1 unidad", price: 4500, store: "D1, Ara, Éxito" }, { name: "Garbanzos cocidos", amount: "200g", price: 1800, store: "D1, Éxito" }, { name: "Espinacas", amount: "100g", price: 1800, store: "Fruver, Plazas" }, { name: "Semillas de girasol", amount: "2 cucharadas", price: 1300, store: "Éxito, D1" }], preparation: ["Cocina la quinoa (15 minutos)", "Saltea las espinacas 2 minutos", "Calienta los garbanzos", "En un bowl, coloca quinoa, espinacas y garbanzos", "Agrega aguacate en rodajas", "Esparce semillas de girasol"], benefits: ["Proteína completa - todos los aminoácidos", "Alto en fibra - 10g", "Rico en hierro y magnesio", "Saciante y nutritivo"], stores: "D1, Ara, Éxito, Olímpica, Fruver, tiendas naturistas" },
+            { id: 20, name: "Pasta Integral con Verduras", category: "lunch", diet: ["vegan", "high-protein", "diabetic"], image: "", description: "Pasta integral con pimientos, champiñones, tomates y albahaca", calories: 410, time: 20, servings: 3, price: 13800, ingredients: [{ name: "Pasta integral", amount: "300g", price: 4800, store: "Éxito, Olímpica" }, { name: "Pimientos", amount: "2 unidades", price: 3600, store: "Fruver, D1" }, { name: "Champiñones", amount: "200g", price: 7000, store: "Éxito, Fruver" }, { name: "Tomates", amount: "2 unidades", price: 2400, store: "D1, Fruver" }, { name: "Albahaca", amount: "20g", price: 1200, store: "Fruver, Éxito" }], preparation: ["Cocina la pasta según instrucciones", "Saltea pimientos y champiñones 5 minutos", "Agrega tomates cortados en cubos", "Cocina 3 minutos más", "Mezcla con la pasta cocida", "Agrega albahaca fresca al servir"], benefits: ["Alto en fibra - 8g por porción", "Bajo índice glicémico", "Rico en vitaminas del complejo B", "Combinación de carbohidratos complejos"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 21, name: "Tacos de Pescado con Salsa", category: "lunch", diet: ["high-protein", "gluten-free", "low-sodium"], image: "", description: "Tortillas de maíz con pescado blanco, repollo y salsa de yogur", calories: 350, time: 25, servings: 3, price: 18200, ingredients: [{ name: "Filete de pescado blanco", amount: "500g", price: 12400, store: "Éxito, pescaderías" }, { name: "Tortillas de maíz", amount: "6 unidades", price: 2400, store: "D1, Ara, Éxito" }, { name: "Repollo morado", amount: "200g", price: 1400, store: "D1, Fruver" }, { name: "Yogur griego", amount: "200g", price: 2000, store: "Éxito, Olímpica" }], preparation: ["Sazona el pescado con especies", "Cocina a la plancha 4 minutos por lado", "Calienta las tortillas", "Corta el repollo en tiras finas", "Prepara salsa: yogur con limón y cilantro", "Armar tacos con pescado, repollo y salsa"], benefits: ["Alto en proteína - 32g por porción", "Rico en omega-3", "Bajo en calorías", "Sin gluten - tortillas de maíz"], stores: "D1, Ara, Éxito, Olímpica, pescaderías locales" },
+            { id: 22, name: "Estofado de Res con Vegetales", category: "lunch", diet: ["high-protein", "keto", "low-sodium"], image: "", description: "Carne de res tierna con zanahorias, apio y cebolla", calories: 390, time: 60, servings: 4, price: 24800, ingredients: [{ name: "Carne de res magra", amount: "600g", price: 19200, store: "Éxito, carnicerías" }, { name: "Zanahorias", amount: "4 unidades", price: 2400, store: "D1, Ara, Éxito" }, { name: "Apio", amount: "4 tallos", price: 1600, store: "D1, Fruver" }, { name: "Cebolla", amount: "2 unidades", price: 2000, store: "D1, Ara" }, { name: "Caldo bajo en sodio", amount: "500ml", price: 1600, store: "Éxito, Olímpica" }], preparation: ["Corta la carne en cubos", "Sella la carne en olla grande", "Agrega vegetales cortados en cubos", "Vierte el caldo y hierve", "Reduce fuego y cocina 45 minutos", "Sirve caliente"], benefits: ["Alto en proteína - 42g por porción", "Rico en hierro - previene anemia", "Rico en zinc - sistema inmunológico", "Bajo en carbohidratos - perfecto para keto"], stores: "D1, Ara, Éxito, Olímpica, carnicerías locales" },
+            { id: 23, name: "Risotto de Champiñones", category: "lunch", diet: ["vegetarian", "gluten-free"], image: "", description: "Arroz Arborio con champiñones, cebolla y queso parmesano", calories: 440, time: 35, servings: 3, price: 18600, ingredients: [{ name: "Arroz Arborio", amount: "300g", price: 6800, store: "Éxito, Olímpica" }, { name: "Champiñones", amount: "400g", price: 14000, store: "Éxito, Fruver" }, { name: "Cebolla", amount: "1 unidad", price: 1000, store: "D1, Ara" }, { name: "Queso parmesano", amount: "100g", price: 6400, store: "Éxito, Olímpica" }, { name: "Caldo vegetal", amount: "1 litro", price: 2800, store: "Éxito, Olímpica" }], preparation: ["Saltea cebolla picada 3 minutos", "Agrega champiñones cortados y cocina 5 minutos", "Agrega arroz y revuelve 1 minuto", "Agrega caldo caliente cucharada por cucharada", "Cocina 20 minutos revolviendo constantemente", "Agrega queso parmesano y sirve"], benefits: ["Rico en selenio - antioxidante", "Alto en fibra - 6g", "Rico en vitamina D", "Saciante y reconfortante"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 24, name: "Enchiladas de Pollo Light", category: "lunch", diet: ["high-protein", "diabetic"], image: "", description: "Tortillas de maíz rellenas de pollo desmenuzado con salsa verde", calories: 420, time: 40, servings: 4, price: 16200, ingredients: [{ name: "Pechuga de pollo", amount: "500g", price: 13000, store: "D1, Ara, Éxito" }, { name: "Tortillas de maíz", amount: "8 unidades", price: 3200, store: "D1, Ara, Éxito" }, { name: "Salsa verde", amount: "200g", price: 2800, store: "D1, Éxito" }, { name: "Queso bajo en grasa", amount: "150g", price: 10200, store: "Éxito, Olímpica" }], preparation: ["Cocina el pollo y desmenuza", "Calienta las tortillas", "Rellena cada tortilla con pollo", "Enrolla y coloca en molde", "Cubre con salsa verde y queso", "Hornea 15 minutos a 180°C"], benefits: ["Alto en proteína - 38g por porción", "Bajo en grasa saturada", "Rico en niacina - energía", "Sin gluten - tortillas de maíz"], stores: "D1, Ara, Éxito, Olímpica" },
+            { id: 25, name: "Curry de Garbanzos", category: "lunch", diet: ["vegan", "high-protein", "gluten-free"], image: "", description: "Garbanzos en salsa de curry con leche de coco y especias", calories: 430, time: 30, servings: 4, price: 14200, ingredients: [{ name: "Garbanzos cocidos", amount: "800g", price: 7200, store: "D1, Éxito" }, { name: "Leche de coco light", amount: "400ml", price: 4800, store: "Éxito, Olímpica" }, { name: "Cebolla", amount: "1 unidad", price: 1000, store: "D1, Ara" }, { name: "Curry en polvo", amount: "2 cucharadas", price: 1200, store: "Éxito, D1" }], preparation: ["Saltea cebolla picada 3 minutos", "Agrega curry en polvo y cocina 1 minuto", "Agrega garbanzos y revuelve", "Vierte leche de coco y hierve", "Reduce fuego y cocina 15 minutos", "Sirve con arroz integral"], benefits: ["Alto en proteína vegetal - 20g", "Rico en fibra - 12g", "Antiinflamatorio - especias", "Rico en hierro"], stores: "D1, Ara, Éxito, Olímpica" },
+            { id: 26, name: "Pechuga de Pavo con Puré de Batata", category: "lunch", diet: ["high-protein", "diabetic", "low-sodium"], image: "", description: "Pechuga de pavo a la plancha con puré de batata y vegetales", calories: 370, time: 35, servings: 2, price: 16800, ingredients: [{ name: "Pechuga de pavo", amount: "400g", price: 11200, store: "Éxito, carnicerías" }, { name: "Batata", amount: "3 unidades", price: 2400, store: "D1, Ara, Fruver" }, { name: "Judías verdes", amount: "200g", price: 2200, store: "Fruver, D1" }, { name: "Leche descremada", amount: "100ml", price: 1000, store: "D1, Ara, Éxito" }], preparation: ["Cocina la batata hasta que esté tierna", "Haz puré con leche descremada", "Cocina el pavo a la plancha 6 minutos por lado", "Cocina judías verdes al vapor 8 minutos", "Sirve pavo con puré y judías"], benefits: ["Alto en proteína - 45g", "Bajo en grasa - menos de 3g", "Bajo índice glicémico", "Rico en triptófano - mejora el sueño"], stores: "D1, Ara, Éxito, Olímpica, carnicerías locales" },
+            
+            // CENAS
+            { id: 27, name: "Salmón con Espárragos", category: "dinner", diet: ["keto", "high-protein", "low-sodium"], image: "", description: "Filete de salmón con espárragos al vapor y quinoa", calories: 410, time: 25, servings: 2, price: 28800, ingredients: [{ name: "Salmón fresco", amount: "400g", price: 22800, store: "Éxito, pescaderías" }, { name: "Espárragos", amount: "200g", price: 4800, store: "Éxito, Fruver" }, { name: "Quinoa", amount: "100g", price: 3200, store: "Éxito, tiendas naturistas" }], preparation: ["Sazona el salmón con hierbas", "Cocina a la plancha 4 minutos por lado", "Cocina espárragos al vapor 5 minutos", "Prepara quinoa según instrucciones", "Sirve salmón sobre quinoa con espárragos"], benefits: ["Rico en omega-3 - 2.8g", "Alto en proteína - 40g", "Bajo en carbohidratos", "Rico en vitamina D"], stores: "Éxito, pescaderías, Olímpica" },
+            { id: 28, name: "Pollo al Curry Light", category: "dinner", diet: ["high-protein", "gluten-free", "diabetic"], image: "", description: "Pollo en salsa de curry con leche de coco light y arroz integral", calories: 450, time: 40, servings: 3, price: 18200, ingredients: [{ name: "Pechuga de pollo", amount: "600g", price: 15600, store: "D1, Ara, Éxito" }, { name: "Leche de coco light", amount: "400ml", price: 4800, store: "Éxito, Olímpica" }, { name: "Curry en polvo", amount: "2 cucharadas", price: 1200, store: "Éxito, D1" }, { name: "Arroz integral", amount: "1 taza", price: 3200, store: "D1, Ara, Éxito" }], preparation: ["Corta el pollo en cubos", "Saltea pollo 5 minutos", "Agrega curry y cocina 1 minuto", "Vierte leche de coco y cocina 15 minutos", "Sirve con arroz integral"], benefits: ["Alto en proteína - 42g", "Rico en hierro", "Bajo índice glicémico", "Antiinflamatorio natural"], stores: "D1, Ara, Éxito, Olímpica" },
+            { id: 29, name: "Pasta de Calabacín con Tomates", category: "dinner", diet: ["vegan", "low-calorie", "gluten-free"], image: "", description: "Fideos de calabacín con tomates cherry y albahaca", calories: 180, time: 15, servings: 2, price: 9800, ingredients: [{ name: "Calabacín", amount: "3 unidades", price: 3600, store: "D1, Fruver, Éxito" }, { name: "Tomates cherry", amount: "200g", price: 2400, store: "D1, Fruver" }, { name: "Albahaca fresca", amount: "20g", price: 1200, store: "Fruver, Éxito" }, { name: "Ajo", amount: "2 dientes", price: 400, store: "D1, Ara" }, { name: "Aceite de oliva", amount: "2 cucharadas", price: 2200, store: "D1, Éxito" }], preparation: ["Con espiralizador, haz fideos de calabacín", "Saltea ajo 1 minuto", "Agrega tomates cherry cortados por la mitad", "Cocina 3 minutos", "Agrega fideos de calabacín y cocina 2 minutos", "Agrega albahaca al servir"], benefits: ["Muy bajo en calorías", "Rico en fibra", "Sin gluten", "Hidratante natural"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 30, name: "Atún a la Plancha con Verduras", category: "dinner", diet: ["high-protein", "keto", "low-sodium"], image: "", description: "Filete de atún con calabacín, zanahoria y brócoli al vapor", calories: 320, time: 20, servings: 2, price: 22800, ingredients: [{ name: "Atún fresco", amount: "400g", price: 19200, store: "Éxito, pescaderías" }, { name: "Calabacín", amount: "2 unidades", price: 2400, store: "D1, Fruver" }, { name: "Zanahorias", amount: "2 unidades", price: 1200, store: "D1, Ara" }], preparation: ["Sazona el atún con hierbas", "Cocina a la plancha 2 minutos por lado", "Cocina verduras al vapor 8 minutos", "Sirve atún con verduras"], benefits: ["Alto en proteína - 50g", "Rico en omega-3", "Bajo en calorías", "Rico en selenio"], stores: "Éxito, pescaderías locales, Olímpica" },
+            
+            // SOPAS
+            { id: 31, name: "Sopa de Verduras", category: "soup", diet: ["vegan", "diabetic", "low-sodium"], image: "", description: "Zanahoria, apio, cebolla, caldo de pollo bajo en sodio", calories: 180, time: 30, servings: 4, price: 9800, ingredients: [{ name: "Zanahorias", amount: "4 unidades", price: 2400, store: "D1, Ara, Éxito" }, { name: "Apio", amount: "4 tallos", price: 1600, store: "D1, Fruver" }, { name: "Cebolla", amount: "2 unidades", price: 2000, store: "D1, Ara" }, { name: "Caldo bajo en sodio", amount: "1 litro", price: 3800, store: "Éxito, Olímpica" }], preparation: ["Corta todas las verduras en cubos", "Saltea cebolla 3 minutos", "Agrega zanahoria y apio", "Vierte caldo y hierve", "Reduce fuego y cocina 20 minutos", "Sirve caliente"], benefits: ["Bajo en calorías", "Alto en fibra", "Hidratante", "Rico en vitamina A"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 32, name: "Sopa de Lentejas", category: "soup", diet: ["vegan", "high-protein", "gluten-free"], image: "", description: "Lentejas rojas con tomate, cebolla y especias", calories: 280, time: 35, servings: 4, price: 8400, ingredients: [{ name: "Lentejas rojas", amount: "2 tazas", price: 4800, store: "D1, Ara, Éxito" }, { name: "Tomates", amount: "3 unidades", price: 3600, store: "D1, Fruver" }], preparation: ["Enjuaga las lentejas", "Cocina lentejas 20 minutos", "Agrega tomates cortados", "Cocina 10 minutos más", "Sirve caliente"], benefits: ["Alto en proteína - 18g", "Rico en hierro", "Alto en fibra - 15g", "Bajo índice glicémico"], stores: "D1, Ara, Éxito, Olímpica" },
+            { id: 33, name: "Crema de Brócoli", category: "soup", diet: ["vegetarian", "low-sodium", "gluten-free"], image: "", description: "Crema de brócoli con leche descremada", calories: 150, time: 25, servings: 3, price: 6800, ingredients: [{ name: "Brócoli", amount: "500g", price: 6000, store: "Fruver, D1, Éxito" }, { name: "Leche descremada", amount: "300ml", price: 1800, store: "D1, Ara, Éxito" }, { name: "Cebolla", amount: "1 unidad", price: 1000, store: "D1, Ara" }], preparation: ["Cocina brócoli al vapor 8 minutos", "Saltea cebolla 3 minutos", "Licúa brócoli con leche", "Agrega cebolla salteada", "Calienta 5 minutos", "Sirve caliente"], benefits: ["Rico en vitamina C", "Bajo en calorías", "Alto en fibra", "Rico en ácido fólico"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 34, name: "Sopa de Pollo y Verduras", category: "soup", diet: ["high-protein", "gluten-free", "low-sodium"], image: "", description: "Pollo desmenuzado con zanahoria, apio y caldo bajo en sodio", calories: 220, time: 40, servings: 4, price: 12800, ingredients: [{ name: "Pechuga de pollo", amount: "300g", price: 7800, store: "D1, Ara, Éxito" }, { name: "Zanahorias", amount: "3 unidades", price: 1800, store: "D1, Ara" }, { name: "Apio", amount: "3 tallos", price: 1200, store: "D1, Fruver" }, { name: "Caldo bajo en sodio", amount: "1 litro", price: 2000, store: "Éxito, Olímpica" }], preparation: ["Cocina pollo hasta que esté tierno", "Desmenuza el pollo", "Corta verduras en cubos", "Agrega verduras al caldo", "Cocina 15 minutos", "Agrega pollo y sirve"], benefits: ["Alto en proteína - 25g", "Rico en zinc", "Hidratante", "Bajo en grasa"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            
+            // BOWLS
+            { id: 35, name: "Bowl de Salmón y Quinoa", category: "bowl", diet: ["high-protein", "gluten-free", "keto"], image: "", description: "Quinoa, salmón ahumado, aguacate, espinacas y semillas", calories: 480, time: 20, servings: 2, price: 24800, ingredients: [{ name: "Quinoa", amount: "1 taza", price: 6800, store: "Éxito, tiendas naturistas" }, { name: "Salmón ahumado", amount: "150g", price: 16800, store: "Éxito, tiendas especializadas" }, { name: "Aguacate", amount: "1 unidad", price: 4500, store: "D1, Ara, Éxito" }, { name: "Espinacas", amount: "100g", price: 1800, store: "Fruver, Plazas" }, { name: "Semillas de chía", amount: "1 cucharada", price: 2700, store: "Éxito, tiendas naturistas" }], preparation: ["Cocina quinoa (15 minutos)", "Lava espinacas", "Corta aguacate en cubos", "En bowl, coloca quinoa", "Agrega salmón, aguacate y espinacas", "Esparce semillas de chía"], benefits: ["Alto en proteína - 35g", "Rico en omega-3", "Combinación completa de nutrientes", "Saciante y nutritivo"], stores: "Éxito, Olímpica, tiendas especializadas, tiendas naturistas" },
+            { id: 36, name: "Bowl de Pollo y Arroz Integral", category: "bowl", diet: ["high-protein", "gluten-free"], image: "", description: "Arroz integral, pollo a la plancha, brócoli, zanahoria y salsa de yogur", calories: 520, time: 30, servings: 2, price: 15200, ingredients: [{ name: "Arroz integral", amount: "1 taza", price: 3200, store: "D1, Ara, Éxito" }, { name: "Pechuga de pollo", amount: "400g", price: 10400, store: "D1, Ara, Éxito" }, { name: "Brócoli", amount: "200g", price: 2400, store: "Fruver, D1" }, { name: "Zanahorias", amount: "2 unidades", price: 1200, store: "D1, Ara" }, { name: "Yogur griego", amount: "4 cucharadas", price: 2000, store: "Éxito, Olímpica" }], preparation: ["Cocina arroz integral (35 minutos)", "Cocina pollo a la plancha 6 minutos por lado", "Cocina brócoli y zanahoria al vapor 8 minutos", "Prepara salsa con yogur y hierbas", "En bowl, coloca arroz, pollo y verduras", "Agrega salsa"], benefits: ["Alto en proteína - 45g", "Complejo de carbohidratos", "Alto en fibra", "Equilibrado nutricionalmente"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 37, name: "Bowl Poke Vegano", category: "bowl", diet: ["vegan", "gluten-free", "high-protein"], image: "", description: "Arroz integral, tofu marinado, pepino, edamame y aguacate", calories: 440, time: 25, servings: 2, price: 16800, ingredients: [{ name: "Arroz integral", amount: "1 taza", price: 3200, store: "D1, Ara, Éxito" }, { name: "Tofu firme", amount: "300g", price: 6800, store: "Éxito, tiendas naturistas" }, { name: "Edamame", amount: "150g", price: 4200, store: "Éxito, Olímpica" }, { name: "Pepino", amount: "1 unidad", price: 1200, store: "D1, Ara, Éxito" }, { name: "Aguacate", amount: "1 unidad", price: 4500, store: "D1, Ara, Éxito" }], preparation: ["Cocina arroz integral", "Marina tofu en salsa de soja 15 minutos", "Cocina tofu a la plancha 5 minutos por lado", "Cocina edamame 3 minutos", "Corta pepino en rodajas", "En bowl, coloca arroz, tofu, edamame, pepino y aguacate"], benefits: ["Alto en proteína vegetal - 22g", "Proteína completa", "Rico en isoflavonas", "Bajo en grasa saturada"], stores: "D1, Ara, Éxito, Olímpica, tiendas naturistas" },
+            { id: 38, name: "Bowl Mediterráneo", category: "bowl", diet: ["vegan", "gluten-free", "low-sodium"], image: "", description: "Quinoa, garbanzos, tomate, pepino, aceitunas y queso feta", calories: 460, time: 20, servings: 2, price: 14200, ingredients: [{ name: "Quinoa", amount: "1 taza", price: 6800, store: "Éxito, tiendas naturistas" }, { name: "Garbanzos cocidos", amount: "200g", price: 1800, store: "D1, Éxito" }, { name: "Tomates cherry", amount: "150g", price: 1800, store: "D1, Fruver" }, { name: "Pepino", amount: "1 unidad", price: 1200, store: "D1, Ara, Éxito" }, { name: "Aceitunas", amount: "50g", price: 2800, store: "Éxito, Olímpica" }], preparation: ["Cocina quinoa (15 minutos)", "Calienta garbanzos", "Corta tomates y pepino en cubos", "En bowl, coloca quinoa", "Agrega garbanzos, tomate, pepino y aceitunas", "Decora con queso feta"], benefits: ["Proteína completa", "Alto en fibra - 12g", "Rico en antioxidantes", "Bajo índice glicémico"], stores: "D1, Ara, Éxito, Olímpica, Fruver, tiendas naturistas" },
+            
+            // SNACKS Y BEBIDAS
+            { id: 39, name: "Hummus con Vegetales", category: "snack", diet: ["vegan", "gluten-free", "high-protein"], image: "", description: "Hummus casero con zanahorias, apio y pepino", calories: 180, time: 15, servings: 4, price: 9800, ingredients: [{ name: "Garbanzos cocidos", amount: "400g", price: 3600, store: "D1, Éxito" }, { name: "Tahini", amount: "2 cucharadas", price: 3200, store: "Éxito, tiendas naturistas" }, { name: "Aceite de oliva", amount: "2 cucharadas", price: 2200, store: "D1, Éxito" }, { name: "Zanahorias", amount: "4 unidades", price: 2400, store: "D1, Ara, Éxito" }, { name: "Apio", amount: "4 tallos", price: 1600, store: "D1, Fruver" }, { name: "Pepino", amount: "2 unidades", price: 2400, store: "D1, Ara, Éxito" }], preparation: ["Licúa garbanzos con tahini y aceite", "Agrega jugo de limón y ajo", "Licúa hasta obtener consistencia suave", "Corta zanahorias, apio y pepino en bastones", "Sirve hummus con vegetales"], benefits: ["Alto en proteína vegetal - 8g", "Rico en fibra", "Rico en grasas saludables", "Bajo en calorías"], stores: "D1, Ara, Éxito, Olímpica, Fruver, tiendas naturistas" },
+            { id: 40, name: "Yogur con Granola y Frutas", category: "snack", diet: ["vegetarian", "high-protein", "diabetic"], image: "", description: "Yogur griego con granola casera y frutos rojos", calories: 220, time: 5, servings: 1, price: 7200, ingredients: [{ name: "Yogur griego natural", amount: "200g", price: 4200, store: "Éxito, Olímpica" }, { name: "Granola casera", amount: "30g", price: 1800, store: "Éxito, Olímpica" }, { name: "Fresas", amount: "50g", price: 1250, store: "Fruver, Éxito" }, { name: "Arándanos", amount: "30g", price: 1680, store: "Éxito, Olímpica" }], preparation: ["En un bowl, coloca el yogur", "Agrega granola", "Decora con fresas y arándanos", "Disfruta inmediatamente"], benefits: ["Alto en proteína - 18g", "Probióticos naturales", "Rico en antioxidantes", "Saciante"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 41, name: "Palitos de Zanahoria con Dip", category: "snack", diet: ["vegan", "low-calorie", "low-sodium"], image: "", description: "Zanahorias baby con dip de yogur griego y hierbas", calories: 120, time: 10, servings: 2, price: 6400, ingredients: [{ name: "Zanahorias baby", amount: "300g", price: 3600, store: "D1, Ara, Éxito" }, { name: "Yogur griego", amount: "150g", price: 3150, store: "Éxito, Olímpica" }, { name: "Hierbas frescas", amount: "20g", price: 1200, store: "Fruver, Éxito" }], preparation: ["Lava las zanahorias", "Prepara dip: mezcla yogur con hierbas picadas", "Agrega limón y pimienta", "Sirve zanahorias con dip"], benefits: ["Muy bajo en calorías", "Rico en vitamina A", "Rico en fibra", "Hidratante"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 42, name: "Batido de Proteína Verde", category: "smoothie", diet: ["vegan", "high-protein", "low-sodium"], image: "", description: "Batido verde con proteína vegetal, espinacas y frutas", calories: 250, time: 8, servings: 1, price: 11800, ingredients: [{ name: "Proteína vegetal en polvo", amount: "1 scoop", price: 6800, store: "Éxito, tiendas naturistas" }, { name: "Espinacas frescas", amount: "1 taza", price: 1800, store: "Fruver, Plazas" }, { name: "Plátano", amount: "1 unidad", price: 800, store: "D1, Ara, Éxito" }, { name: "Leche de almendras", amount: "250ml", price: 2400, store: "Éxito, Olímpica" }], preparation: ["Lava las espinacas", "Pela y corta el plátano", "Coloca todos los ingredientes en licuadora", "Licúa durante 1 minuto", "Sirve inmediatamente"], benefits: ["Alto en proteína - 25g", "Rico en hierro", "Rico en vitamina C", "Post-entrenamiento ideal"], stores: "Éxito, Olímpica, tiendas naturistas, Fruver local" },
+            { id: 43, name: "Smoothie de Proteína y Avena", category: "smoothie", diet: ["vegetarian", "high-protein", "diabetic"], image: "", description: "Batido con proteína, avena, plátano y canela", calories: 380, time: 10, servings: 1, price: 12800, ingredients: [{ name: "Proteína en polvo", amount: "1 scoop", price: 6800, store: "Éxito, tiendas naturistas" }, { name: "Avena en hojuelas", amount: "40g", price: 1600, store: "D1, Ara, Éxito" }, { name: "Plátano", amount: "1 unidad", price: 800, store: "D1, Ara, Éxito" }, { name: "Leche descremada", amount: "250ml", price: 1500, store: "D1, Ara, Éxito" }, { name: "Canela en polvo", amount: "1 cucharadita", price: 600, store: "D1, Éxito" }], preparation: ["Remoja avena en leche 5 minutos", "Pela y corta el plátano", "Licúa todos los ingredientes", "Agrega canela y licúa 30 segundos más", "Sirve inmediatamente"], benefits: ["Alto en proteína - 30g", "Rico en fibra", "Energía sostenida", "Ideal para desayuno"], stores: "D1, Ara, Éxito, Olímpica, tiendas naturistas" },
+            { id: 44, name: "Smoothie Antioxidante", category: "smoothie", diet: ["vegan", "low-sodium"], image: "", description: "Batido de frutos rojos con espinacas y semillas de chía", calories: 200, time: 8, servings: 1, price: 9200, ingredients: [{ name: "Fresas", amount: "100g", price: 2500, store: "Plazas de mercado, Fruver" }, { name: "Arándanos", amount: "80g", price: 4480, store: "Éxito, Olímpica" }, { name: "Espinacas", amount: "1/2 taza", price: 900, store: "Fruver, Plazas" }, { name: "Semillas de chía", amount: "1 cucharada", price: 2700, store: "Éxito, tiendas naturistas" }, { name: "Agua de coco", amount: "200ml", price: 2800, store: "Éxito, Olímpica" }], preparation: ["Lava frutas y espinacas", "Coloca todos los ingredientes en licuadora", "Licúa durante 1 minuto", "Agrega semillas de chía y revuelve", "Sirve inmediatamente"], benefits: ["Rico en antioxidantes", "Alto en vitamina C", "Rico en omega-3", "Antiinflamatorio"], stores: "Éxito, Olímpica, Fruver, Plazas de mercado, tiendas naturistas" },
+            { id: 45, name: "Smoothie Tropical", category: "smoothie", diet: ["vegan", "gluten-free", "low-sodium"], image: "", description: "Batido de mango, piña, coco y espinacas", calories: 240, time: 8, servings: 1, price: 8800, ingredients: [{ name: "Mango", amount: "1 unidad", price: 3000, store: "Fruver, Éxito" }, { name: "Piña", amount: "150g", price: 2400, store: "D1, Fruver, Éxito" }, { name: "Leche de coco", amount: "200ml", price: 2400, store: "Éxito, Olímpica" }, { name: "Espinacas", amount: "1/2 taza", price: 900, store: "Fruver, Plazas" }], preparation: ["Pela y corta mango y piña", "Lava espinacas", "Licúa todos los ingredientes", "Sirve con hielo"], benefits: ["Rico en vitamina C", "Alto en fibra", "Hidratante natural", "Rico en enzimas digestivas"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            
+            // POSTRES SALUDABLES
+            { id: 46, name: "Brownies de Chocolate Negro", category: "dessert", diet: ["vegan", "gluten-free", "diabetic"], image: "", description: "Brownies saludables sin azúcar con harina de almendras", calories: 180, time: 35, servings: 9, price: 18200, ingredients: [{ name: "Harina de almendras", amount: "200g", price: 12800, store: "Éxito, tiendas naturistas" }, { name: "Cacao en polvo", amount: "50g", price: 3200, store: "Éxito, D1" }, { name: "Eritritol", amount: "100g", price: 4800, store: "Éxito, tiendas naturistas" }, { name: "Aceite de coco", amount: "60ml", price: 3800, store: "Éxito, Olímpica" }], preparation: ["Precalienta horno a 180°C", "Mezcla ingredientes secos", "Agrega ingredientes húmedos", "Mezcla hasta formar masa", "Vierte en molde y hornea 25 minutos", "Deja enfriar antes de cortar"], benefits: ["Sin azúcar refinado", "Bajo índice glicémico", "Rico en grasas saludables", "Rico en magnesio"], stores: "Éxito, Olímpica, tiendas naturistas" },
+            { id: 47, name: "Mousse de Chocolate Vegano", category: "dessert", diet: ["vegan", "gluten-free", "diabetic"], image: "", description: "Mousse cremoso con aguacate y cacao puro", calories: 220, time: 15, servings: 4, price: 12200, ingredients: [{ name: "Aguacate", amount: "2 unidades", price: 9000, store: "D1, Ara, Éxito" }, { name: "Cacao en polvo", amount: "60g", price: 3840, store: "Éxito, D1" }, { name: "Miel o sirope de agave", amount: "4 cucharadas", price: 2400, store: "Éxito, Olímpica" }, { name: "Leche de almendras", amount: "100ml", price: 1200, store: "Éxito, Olímpica" }], preparation: ["Pela y pica aguacates", "Licúa aguacate con cacao", "Agrega miel y leche de almendras", "Licúa hasta obtener consistencia cremosa", "Refrigera 2 horas", "Sirve frío"], benefits: ["Rico en grasas saludables", "Alto en fibra", "Rico en antioxidantes", "Sin lactosa"], stores: "D1, Ara, Éxito, Olímpica" },
+            { id: 48, name: "Galletas de Avena y Plátano", category: "dessert", diet: ["vegan", "gluten-free", "diabetic"], image: "", description: "Galletas saludables sin azúcar con avena y plátano", calories: 120, time: 25, servings: 12, price: 6800, ingredients: [{ name: "Avena en hojuelas", amount: "200g", price: 6400, store: "D1, Ara, Éxito" }, { name: "Plátano maduro", amount: "2 unidades", price: 1600, store: "D1, Ara" }, { name: "Canela en polvo", amount: "1 cucharadita", price: 600, store: "D1, Éxito" }], preparation: ["Precalienta horno a 180°C", "Mash plátanos hasta hacer puré", "Mezcla con avena y canela", "Forma galletas con las manos", "Hornea 15 minutos", "Deja enfriar"], benefits: ["Sin azúcar refinado", "Alto en fibra", "Naturalmente dulce", "Bajo índice glicémico"], stores: "D1, Ara, Éxito, Olímpica" },
+            { id: 49, name: "Helado de Plátano Vegano", category: "dessert", diet: ["vegan", "gluten-free", "low-calorie"], image: "", description: "Helado cremoso hecho solo con plátanos congelados", calories: 150, time: 15, servings: 2, price: 3600, ingredients: [{ name: "Plátanos maduros", amount: "4 unidades", price: 3200, store: "D1, Ara, Éxito" }, { name: "Cacao en polvo (opcional)", amount: "1 cucharada", price: 640, store: "Éxito, D1" }], preparation: ["Pela y corta plátanos en rodajas", "Congela por 4 horas mínimo", "Procesa plátanos congelados en procesadora", "Procesa hasta obtener consistencia cremosa", "Agrega cacao si deseas sabor chocolate", "Sirve inmediatamente"], benefits: ["Solo ingrediente natural", "Sin azúcar agregado", "Rico en potasio", "Bajo en calorías"], stores: "D1, Ara, Éxito, Olímpica" },
+            { id: 50, name: "Tarta de Queso Light", category: "dessert", diet: ["vegetarian", "high-protein", "gluten-free"], image: "", description: "Tarta de queso sin azúcar con base de nueces", calories: 200, time: 45, servings: 8, price: 24800, ingredients: [{ name: "Queso crema bajo en grasa", amount: "400g", price: 12800, store: "Éxito, Olímpica" }, { name: "Nueces", amount: "100g", price: 6800, store: "Éxito, D1" }, { name: "Huevos", amount: "3 unidades", price: 1800, store: "D1, Ara, Éxito" }, { name: "Eritritol", amount: "80g", price: 3840, store: "Éxito, tiendas naturistas" }], preparation: ["Precalienta horno a 160°C", "Prepara base: procesa nueces", "Mezcla queso con eritritol y huevos", "Vierte sobre base de nueces", "Hornea 35 minutos", "Refrigera 4 horas antes de servir"], benefits: ["Alto en proteína - 12g", "Bajo en carbohidratos", "Rico en calcio", "Sin azúcar refinado"], stores: "D1, Ara, Éxito, Olímpica, tiendas naturistas" },
+            { id: 51, name: "Bola de Energía de Avena", category: "snack", diet: ["vegan", "gluten-free", "diabetic"], image: "", description: "Bolitas energéticas con avena, dátiles y semillas", calories: 140, time: 20, servings: 12, price: 11200, ingredients: [{ name: "Avena en hojuelas", amount: "150g", price: 4800, store: "D1, Ara, Éxito" }, { name: "Dátiles sin hueso", amount: "150g", price: 5400, store: "Éxito, tiendas naturistas" }, { name: "Semillas de chía", amount: "2 cucharadas", price: 5400, store: "Éxito, tiendas naturistas" }, { name: "Coco rallado", amount: "2 cucharadas", price: 900, store: "D1, Éxito" }], preparation: ["Remoja dátiles en agua tibia 10 minutos", "Procesa dátiles hasta hacer pasta", "Mezcla con avena y semillas", "Forma bolitas con las manos", "Espolvorea con coco", "Refrigera 30 minutos"], benefits: ["Energía natural", "Alto en fibra", "Rico en magnesio", "Sin azúcar refinado"], stores: "D1, Ara, Éxito, Olímpica, tiendas naturistas" },
+            { id: 52, name: "Muffins de Plátano y Avena", category: "breakfast", diet: ["vegetarian", "diabetic", "gluten-free"], image: "", description: "Muffins saludables con plátano, avena y canela", calories: 160, time: 30, servings: 8, price: 8400, ingredients: [{ name: "Avena en hojuelas", amount: "200g", price: 6400, store: "D1, Ara, Éxito" }, { name: "Plátanos maduros", amount: "2 unidades", price: 1600, store: "D1, Ara" }, { name: "Huevos", amount: "2 unidades", price: 1200, store: "D1, Ara, Éxito" }, { name: "Canela", amount: "1 cucharadita", price: 600, store: "D1, Éxito" }], preparation: ["Precalienta horno a 180°C", "Procesa avena hasta hacer harina", "Mash plátanos", "Mezcla todos los ingredientes", "Vierte en moldes de muffins", "Hornea 20 minutos"], benefits: ["Sin harina refinada", "Alto en fibra", "Naturalmente dulce", "Rico en potasio"], stores: "D1, Ara, Éxito, Olímpica" },
+            { id: 53, name: "Wraps de Pollo y Vegetales", category: "lunch", diet: ["high-protein", "gluten-free"], image: "", description: "Wrap de tortilla integral con pollo, aguacate y vegetales", calories: 380, time: 20, servings: 2, price: 13800, ingredients: [{ name: "Tortilla integral grande", amount: "2 unidades", price: 3200, store: "Éxito, Olímpica" }, { name: "Pechuga de pollo", amount: "300g", price: 7800, store: "D1, Ara, Éxito" }, { name: "Aguacate", amount: "1 unidad", price: 4500, store: "D1, Ara, Éxito" }, { name: "Lechuga", amount: "100g", price: 800, store: "D1, Fruver" }, { name: "Tomate", amount: "1 unidad", price: 1200, store: "D1, Fruver" }], preparation: ["Cocina pollo a la plancha y corta en tiras", "Calienta tortillas", "Unta aguacate en tortilla", "Agrega pollo, lechuga y tomate", "Enrolla y sirve"], benefits: ["Alto en proteína - 35g", "Alto en fibra", "Rico en grasas saludables", "Saciante"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 54, name: "Ensalada de Pasta Fría", category: "lunch", diet: ["vegetarian", "high-protein"], image: "", description: "Pasta integral fría con garbanzos, tomate y albahaca", calories: 420, time: 20, servings: 3, price: 12800, ingredients: [{ name: "Pasta integral", amount: "300g", price: 4800, store: "Éxito, Olímpica" }, { name: "Garbanzos cocidos", amount: "200g", price: 1800, store: "D1, Éxito" }, { name: "Tomates cherry", amount: "200g", price: 2400, store: "D1, Fruver" }, { name: "Albahaca fresca", amount: "20g", price: 1200, store: "Fruver, Éxito" }, { name: "Aceite de oliva", amount: "3 cucharadas", price: 2600, store: "D1, Éxito" }], preparation: ["Cocina pasta según instrucciones", "Enjuaga con agua fría", "Mezcla con garbanzos y tomates", "Aliña con aceite y albahaca", "Refrigera 30 minutos", "Sirve frío"], benefits: ["Alto en fibra - 8g", "Rico en proteína vegetal", "Combinación de carbohidratos complejos", "Perfecto para días calurosos"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 55, name: "Arroz Frito con Vegetales", category: "lunch", diet: ["vegan", "gluten-free"], image: "", description: "Arroz integral salteado con vegetales mixtos", calories: 350, time: 25, servings: 3, price: 9800, ingredients: [{ name: "Arroz integral cocido", amount: "2 tazas", price: 3200, store: "D1, Ara, Éxito" }, { name: "Zanahorias", amount: "2 unidades", price: 1200, store: "D1, Ara" }, { name: "Pimientos", amount: "2 unidades", price: 3600, store: "Fruver, D1" }, { name: "Cebolla", amount: "1 unidad", price: 1000, store: "D1, Ara" }, { name: "Aceite de sésamo", amount: "1 cucharada", price: 1800, store: "Éxito, D1" }], preparation: ["Cocina arroz y deja enfriar", "Saltea cebolla 2 minutos", "Agrega zanahorias y pimientos", "Saltea 5 minutos", "Agrega arroz y cocina 3 minutos", "Agrega aceite de sésamo"], benefits: ["Alto en fibra", "Rico en vitamina A", "Bajo índice glicémico", "Combinación de nutrientes"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 56, name: "Chili Vegetariano", category: "lunch", diet: ["vegan", "high-protein", "gluten-free"], image: "", description: "Chili con frijoles, tomate y especias", calories: 380, time: 45, servings: 4, price: 12800, ingredients: [{ name: "Frijoles rojos cocidos", amount: "400g", price: 3200, store: "D1, Éxito" }, { name: "Tomates", amount: "3 unidades", price: 3600, store: "D1, Fruver" }, { name: "Cebolla", amount: "1 unidad", price: 1000, store: "D1, Ara" }, { name: "Pimientos", amount: "2 unidades", price: 3600, store: "Fruver, D1" }, { name: "Chile en polvo", amount: "1 cucharada", price: 1400, store: "Éxito, D1" }], preparation: ["Saltea cebolla y pimientos 5 minutos", "Agrega tomates cortados", "Cocina 5 minutos", "Agrega frijoles y especias", "Cocina 30 minutos", "Sirve caliente"], benefits: ["Alto en proteína vegetal - 18g", "Rico en fibra - 15g", "Rico en hierro", "Antiinflamatorio"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 57, name: "Tacos de Pollo con Aguacate", category: "lunch", diet: ["high-protein", "gluten-free"], image: "", description: "Tortillas de maíz con pollo, aguacate y salsa", calories: 360, time: 25, servings: 3, price: 14800, ingredients: [{ name: "Tortillas de maíz", amount: "6 unidades", price: 2400, store: "D1, Ara, Éxito" }, { name: "Pechuga de pollo", amount: "400g", price: 10400, store: "D1, Ara, Éxito" }, { name: "Aguacate", amount: "2 unidades", price: 9000, store: "D1, Ara, Éxito" }, { name: "Cebolla morada", amount: "1 unidad", price: 1000, store: "D1, Ara" }, { name: "Cilantro", amount: "20g", price: 600, store: "Fruver, D1" }], preparation: ["Cocina pollo y desmenuza", "Calienta tortillas", "Corta aguacate y cebolla", "Arma tacos con pollo, aguacate y cebolla", "Decora con cilantro", "Sirve con salsa"], benefits: ["Alto en proteína - 38g", "Rico en grasas saludables", "Bajo en grasa saturada", "Sin gluten"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 58, name: "Burrito Bowl Vegano", category: "bowl", diet: ["vegan", "gluten-free", "high-protein"], image: "", description: "Arroz integral, frijoles negros, aguacate, maíz y salsa", calories: 480, time: 30, servings: 2, price: 12200, ingredients: [{ name: "Arroz integral", amount: "1 taza", price: 3200, store: "D1, Ara, Éxito" }, { name: "Frijoles negros cocidos", amount: "200g", price: 1800, store: "D1, Éxito" }, { name: "Aguacate", amount: "1 unidad", price: 4500, store: "D1, Ara, Éxito" }, { name: "Maíz dulce", amount: "100g", price: 1600, store: "D1, Ara" }, { name: "Tomates", amount: "2 unidades", price: 2400, store: "D1, Fruver" }], preparation: ["Cocina arroz integral", "Calienta frijoles", "Corta aguacate y tomates", "En bowl, coloca arroz", "Agrega frijoles, aguacate, maíz y tomate", "Decora con cilantro"], benefits: ["Alto en proteína vegetal - 20g", "Proteína completa", "Alto en fibra - 14g", "Rico en antioxidantes"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 59, name: "Pad Thai de Pollo", category: "lunch", diet: ["high-protein", "gluten-free"], image: "", description: "Fideos de arroz con pollo, huevo y vegetales", calories: 460, time: 30, servings: 2, price: 16200, ingredients: [{ name: "Fideos de arroz", amount: "200g", price: 3200, store: "Éxito, Olímpica" }, { name: "Pechuga de pollo", amount: "300g", price: 7800, store: "D1, Ara, Éxito" }, { name: "Huevos", amount: "2 unidades", price: 1200, store: "D1, Ara, Éxito" }, { name: "Brócoli", amount: "150g", price: 1800, store: "Fruver, D1" }, { name: "Salsa de soja", amount: "3 cucharadas", price: 1200, store: "D1, Éxito" }, { name: "Maní picado", amount: "2 cucharadas", price: 1000, store: "D1, Éxito" }], preparation: ["Remoja fideos de arroz 10 minutos", "Cocina pollo y corta en tiras", "Saltea brócoli 3 minutos", "Agrega huevos y revuelve", "Agrega fideos y pollo", "Mezcla con salsa de soja", "Sirve con maní picado"], benefits: ["Alto en proteína - 40g", "Rico en vitamina C", "Bajo índice glicémico", "Combinación balanceada"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 60, name: "Cazuela de Verduras al Horno", category: "dinner", diet: ["vegan", "gluten-free", "low-sodium"], image: "", description: "Verduras mixtas asadas con hierbas y aceite de oliva", calories: 280, time: 45, servings: 3, price: 11200, ingredients: [{ name: "Calabacín", amount: "2 unidades", price: 2400, store: "D1, Fruver, Éxito" }, { name: "Berenjena", amount: "1 unidad", price: 2800, store: "Fruver, Éxito" }, { name: "Pimientos rojos", amount: "2 unidades", price: 3600, store: "Fruver, D1" }, { name: "Tomates", amount: "2 unidades", price: 2400, store: "D1, Fruver" }, { name: "Aceite de oliva", amount: "3 cucharadas", price: 2600, store: "D1, Éxito" }], preparation: ["Precalienta horno a 200°C", "Corta todas las verduras en cubos", "Coloca en bandeja para horno", "Aliña con aceite de oliva y hierbas", "Hornea 35 minutos", "Sirve caliente"], benefits: ["Alto en fibra", "Rico en antioxidantes", "Bajo en calorías", "Rico en vitaminas"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 61, name: "Pollo Teriyaki con Arroz", category: "dinner", diet: ["high-protein", "gluten-free"], image: "", description: "Pollo en salsa teriyaki con arroz integral y brócoli", calories: 490, time: 35, servings: 3, price: 16800, ingredients: [{ name: "Pechuga de pollo", amount: "500g", price: 13000, store: "D1, Ara, Éxito" }, { name: "Salsa teriyaki", amount: "100ml", price: 2800, store: "Éxito, Olímpica" }, { name: "Arroz integral", amount: "1 taza", price: 3200, store: "D1, Ara, Éxito" }, { name: "Brócoli", amount: "200g", price: 2400, store: "Fruver, D1" }], preparation: ["Corta pollo en cubos", "Marina en salsa teriyaki 15 minutos", "Cocina arroz integral", "Saltea pollo 8 minutos", "Cocina brócoli al vapor", "Sirve pollo sobre arroz con brócoli"], benefits: ["Alto en proteína - 45g", "Rico en aminoácidos", "Combinación completa", "Bajo índice glicémico"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 62, name: "Ensalada de Atún y Garbanzos", category: "salad", diet: ["high-protein", "gluten-free", "low-sodium"], image: "", description: "Atún en agua, garbanzos, pepino, tomate y aliño de limón", calories: 340, time: 15, servings: 3, price: 13800, ingredients: [{ name: "Atún en agua", amount: "2 latas", price: 5600, store: "D1, Ara, Éxito" }, { name: "Garbanzos cocidos", amount: "200g", price: 1800, store: "D1, Éxito" }, { name: "Pepino", amount: "1 unidad", price: 1200, store: "D1, Ara, Éxito" }, { name: "Tomates cherry", amount: "200g", price: 2400, store: "D1, Fruver" }, { name: "Limón", amount: "2 unidades", price: 1000, store: "D1, Ara" }, { name: "Aceite de oliva", amount: "2 cucharadas", price: 1800, store: "D1, Éxito" }], preparation: ["Escurre atún y desmenuza", "Mezcla atún con garbanzos", "Corta pepino y tomates", "Agrega vegetales a la mezcla", "Aliña con limón y aceite de oliva", "Refrigera 30 minutos antes de servir"], benefits: ["Alto en proteína - 32g", "Rico en omega-3", "Alto en fibra - 8g", "Saciante"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 63, name: "Sopa de Pollo y Fideos", category: "soup", diet: ["high-protein", "gluten-free"], image: "", description: "Pollo desmenuzado con fideos de arroz y verduras", calories: 280, time: 35, servings: 4, price: 14200, ingredients: [{ name: "Pechuga de pollo", amount: "400g", price: 10400, store: "D1, Ara, Éxito" }, { name: "Fideos de arroz", amount: "150g", price: 2400, store: "Éxito, Olímpica" }, { name: "Zanahorias", amount: "2 unidades", price: 1200, store: "D1, Ara" }, { name: "Apio", amount: "2 tallos", price: 800, store: "D1, Fruver" }, { name: "Caldo bajo en sodio", amount: "1 litro", price: 2000, store: "Éxito, Olímpica" }], preparation: ["Cocina pollo hasta que esté tierno", "Desmenuza el pollo", "Corta verduras en rodajas", "Cocina fideos según instrucciones", "Hierve caldo con verduras 15 minutos", "Agrega pollo y fideos, cocina 5 minutos"], benefits: ["Alto en proteína - 28g", "Hidratante", "Reconfortante", "Rico en zinc"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 64, name: "Wrap de Aguacate y Garbanzos", category: "lunch", diet: ["vegan", "high-protein", "gluten-free"], image: "", description: "Tortilla de maíz con garbanzos, aguacate y vegetales", calories: 420, time: 15, servings: 2, price: 10800, ingredients: [{ name: "Tortillas de maíz", amount: "2 unidades", price: 800, store: "D1, Ara, Éxito" }, { name: "Garbanzos cocidos", amount: "200g", price: 1800, store: "D1, Éxito" }, { name: "Aguacate", amount: "1 unidad", price: 4500, store: "D1, Ara, Éxito" }, { name: "Lechuga", amount: "100g", price: 800, store: "D1, Fruver" }, { name: "Tomate", amount: "1 unidad", price: 1200, store: "D1, Fruver" }, { name: "Cebolla morada", amount: "1/2 unidad", price: 500, store: "D1, Ara" }], preparation: ["Mash garbanzos con limón", "Calienta tortillas", "Unta garbanzos en tortilla", "Agrega aguacate, lechuga, tomate y cebolla", "Enrolla y sirve"], benefits: ["Alto en proteína vegetal - 18g", "Alto en fibra - 12g", "Rico en grasas saludables", "Sin gluten"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" },
+            { id: 65, name: "Ensalada de Garbanzos y Tomate", category: "salad", diet: ["vegan", "high-protein", "gluten-free"], image: "", description: "Garbanzos, tomate, cebolla morada y perejil", calories: 320, time: 15, servings: 3, price: 8600, ingredients: [{ name: "Garbanzos cocidos", amount: "400g", price: 3600, store: "D1, Éxito" }, { name: "Tomates", amount: "3 unidades", price: 3600, store: "D1, Fruver" }, { name: "Cebolla morada", amount: "1 unidad", price: 1000, store: "D1, Ara" }, { name: "Perejil fresco", amount: "30g", price: 600, store: "Fruver, D1" }, { name: "Aceite de oliva", amount: "2 cucharadas", price: 1800, store: "D1, Éxito" }, { name: "Limón", amount: "1 unidad", price: 500, store: "D1, Ara" }], preparation: ["Escurre y enjuaga garbanzos", "Corta tomates y cebolla en cubos", "Pica perejil finamente", "Mezcla todo en un bowl", "Aliña con aceite de oliva y limón", "Refrigera 30 minutos"], benefits: ["Alto en proteína vegetal - 16g", "Rico en fibra - 10g", "Rico en licopeno", "Bajo índice glicémico"], stores: "D1, Ara, Éxito, Olímpica, Fruver local" }
+        ];
+        
+        // Variables globales
+        let allRecipes = [];
+        let filteredRecipes = [];
+            let cart = [];
+            let cartTotal = 0;
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            // Cargar recetas directamente del array en el HTML
+            if (typeof recipesDatabase !== 'undefined' && Array.isArray(recipesDatabase) && recipesDatabase.length > 0) {
+                allRecipes = [...recipesDatabase]; // Crear copia del array
+                console.log(`Cargadas ${allRecipes.length} recetas desde recipesDatabase`);
+            } else {
+                // Si por alguna razón no se cargó, usar recetas básicas
+                console.log('No se encontró recipesDatabase, usando recetas básicas');
+                allRecipes = getBasicRecipes();
+            }
+            
+            console.log('Total de recetas antes de personalizadas:', allRecipes.length);
+            
+            // Cargar recetas personalizadas desde localStorage
+            const customRecipes = JSON.parse(localStorage.getItem('customRecipes'));
+            if (customRecipes && Array.isArray(customRecipes) && customRecipes.length > 0) {
+                // Reemplazar recetas existentes con las personalizadas (incluye ediciones)
+                const customIds = new Set(customRecipes.map(r => r.id));
+                allRecipes = allRecipes.filter(r => !customIds.has(r.id));
+                allRecipes = [...allRecipes, ...customRecipes];
+                console.log(`Recetas personalizadas cargadas: ${customRecipes.length}`);
+            }
+            
+            // Asignar imágenes de internet a recetas que no tengan imagen
+            allRecipes = allRecipes.map((recipe, index) => {
+                if (!recipe.image || recipe.image.includes('localImages') || recipe.image.includes('WhatsApp')) {
+                    recipe.image = getRecipeImage(recipe.category, index);
+                }
+                // Mejorar descripción si es muy corta
+                if (recipe.description && recipe.description.length < 100) {
+                    recipe.description = recipe.description + " Una opción nutritiva y deliciosa perfecta para mantener una alimentación saludable y equilibrada. Preparada con ingredientes frescos y de calidad, esta receta aporta los nutrientes esenciales que tu cuerpo necesita.";
+                }
+                return recipe;
+            });
+            
+            filteredRecipes = [...allRecipes];
+            console.log('Total de recetas finales:', allRecipes.length);
+            console.log('Primera receta:', allRecipes[0]);
+            renderRecipes(allRecipes);
+            setupEventListeners();
+            setupModal();
+        }
+
+        function setupEventListeners() {
+            // Filtros de dieta
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    applyFilters();
+                });
+            });
+
+            // Buscador
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', debounce(applyFilters, 300));
+            }
+
+            // Filtros avanzados
+            const categoryFilter = document.getElementById('categoryFilter');
+            const timeFilter = document.getElementById('timeFilter');
+            const caloriesFilter = document.getElementById('caloriesFilter');
+            const priceFilter = document.getElementById('priceFilter');
+            const clearFilters = document.getElementById('clearFilters');
+
+            if (categoryFilter) categoryFilter.addEventListener('change', applyFilters);
+            if (timeFilter) timeFilter.addEventListener('change', applyFilters);
+            if (caloriesFilter) caloriesFilter.addEventListener('change', applyFilters);
+            if (priceFilter) priceFilter.addEventListener('change', applyFilters);
+            if (clearFilters) clearFilters.addEventListener('click', clearAllFilters);
+
+            // Botones de agregar al carrito (usando delegación de eventos)
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('btn-add') || e.target.closest('.btn-add')) {
+                    const card = e.target.closest('.menu-card');
+                    if (card) {
+                        const recipeId = parseInt(card.dataset.recipeId);
+                        addToCart(recipeId);
+                    }
+                }
+                
+                if (e.target.classList.contains('btn-info') || e.target.closest('.btn-info')) {
+                    const card = e.target.closest('.menu-card');
+                    if (card) {
+                        const recipeId = parseInt(card.dataset.recipeId);
+                        showNutritionModal(recipeId);
+                    }
+                }
+            });
+
+            // Lista de mercado
+            const generateList = document.getElementById('generateList');
+            const printList = document.getElementById('printList');
+            const exportList = document.getElementById('exportList');
+
+            if (generateList) generateList.addEventListener('click', generateShoppingList);
+            if (printList) printList.addEventListener('click', printShoppingList);
+            if (exportList) exportList.addEventListener('click', exportShoppingListPDF);
+
+            // Botón de pedido
+            const btnOrder = document.querySelector('.btn-order');
+            if (btnOrder) {
+                btnOrder.addEventListener('click', function() {
+                    if (cart.length === 0) {
+                        alert('Tu carrito está vacío. Agrega recetas para continuar.');
+                    } else {
+                        // Verificar si el usuario está registrado
+                        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+                        if (!currentUser) {
+                            // Abrir modal de registro
+                            document.getElementById('registerModal').style.display = 'block';
+                            alert('Por favor regístrate para realizar tu pedido.');
+                        } else {
+                            // Generar factura
+                            generateInvoice();
+                        }
+                    }
+                });
+            }
+
+            // Botón de cuenta
+            const btnAccount = document.querySelector('.btn-account');
+            if (btnAccount) {
+                btnAccount.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.getElementById('registerModal').style.display = 'block';
+                });
+            }
+        }
+
+        function applyFilters() {
+            const activeDiet = document.querySelector('.filter-btn.active')?.dataset.diet || 'all';
+            const searchTerm = document.getElementById('searchInput')?.value.toLowerCase() || '';
+            const category = document.getElementById('categoryFilter')?.value || 'all';
+            const maxTime = document.getElementById('timeFilter')?.value || 'all';
+            const maxCalories = document.getElementById('caloriesFilter')?.value || 'all';
+            const maxPrice = document.getElementById('priceFilter')?.value || 'all';
+
+            filteredRecipes = allRecipes.filter(recipe => {
+                // Filtro de dieta
+                if (activeDiet !== 'all' && !recipe.diet.includes(activeDiet)) {
+                    return false;
+                }
+
+                // Buscador
+                if (searchTerm) {
+                    const matchesName = recipe.name.toLowerCase().includes(searchTerm);
+                    const matchesDescription = recipe.description.toLowerCase().includes(searchTerm);
+                    const matchesIngredients = recipe.ingredients.some(ing => 
+                        ing.name.toLowerCase().includes(searchTerm)
+                    );
+                    if (!matchesName && !matchesDescription && !matchesIngredients) {
+                        return false;
+                    }
+                }
+
+                // Filtro de categoría
+                if (category !== 'all' && recipe.category !== category) {
+                    return false;
+                }
+
+                // Filtro de tiempo
+                if (maxTime !== 'all' && recipe.time > parseInt(maxTime)) {
+                    return false;
+                }
+
+                // Filtro de calorías
+                if (maxCalories !== 'all' && recipe.calories > parseInt(maxCalories)) {
+                    return false;
+                }
+
+                // Filtro de precio
+                if (maxPrice !== 'all' && recipe.price > parseInt(maxPrice)) {
+                    return false;
+                }
+
+                return true;
+            });
+
+            renderRecipes(filteredRecipes);
+        }
+
+        function clearAllFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = 'all';
+            document.getElementById('timeFilter').value = 'all';
+            document.getElementById('caloriesFilter').value = 'all';
+            document.getElementById('priceFilter').value = 'all';
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('.filter-btn[data-diet="all"]').classList.add('active');
+            
+            applyFilters();
+        }
+
+        function renderRecipes(recipes) {
+            const menuGrid = document.getElementById('menuGrid');
+            const recipesCount = document.getElementById('recipesCount');
+            
+            console.log('renderRecipes llamado con', recipes.length, 'recetas');
+            console.log('menuGrid existe?', !!menuGrid);
+            
+            if (!menuGrid) {
+                console.error('menuGrid no encontrado!');
+                return;
+            }
+
+            // Actualizar contador
+            if (recipesCount) {
+                if (recipes.length === 0) {
+                    recipesCount.textContent = 'No se encontraron recetas';
+                } else {
+                    recipesCount.textContent = `${recipes.length} ${recipes.length === 1 ? 'receta encontrada' : 'recetas encontradas'}`;
+                }
+            }
+
+            if (recipes.length === 0) {
+                menuGrid.innerHTML = '<p class="no-results">No se encontraron recetas con los filtros seleccionados. Intenta con otros criterios.</p>';
+                return;
+            }
+
+            menuGrid.innerHTML = recipes.map(recipe => createRecipeCard(recipe)).join('');
+        }
+
+        function createRecipeCard(recipe) {
+            const dietBadge = recipe.diet[0] || 'all';
+            const dietNames = {
+                'diabetic': 'Diabética',
+                'vegan': 'Vegana',
+                'gluten-free': 'Sin Gluten',
+                'low-sodium': 'Baja en Sodio',
+                'keto': 'Keto',
+                'high-protein': 'Alta Proteína'
+            };
+
+            // Usar imagen de internet según categoría
+            const recipeImage = recipe.image || getRecipeImage(recipe.category, recipe.id);
+            
+            return `
+                <div class="menu-card" data-recipe-id="${recipe.id}" data-diet="${dietBadge}" data-category="${recipe.category}">
+                    <div class="card-image">
+                        <img src="${recipeImage}" alt="${recipe.name}" onerror="this.onerror=null; this.src='${getRecipeImage(recipe.category, 0)}';">
+                        <div class="diet-badge ${dietBadge}">${dietNames[dietBadge] || dietBadge}</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>${recipe.name}</h3>
+                        <p>${recipe.description}</p>
+                        <div class="nutrition-info">
+                            <span><i class="fas fa-fire"></i> ${recipe.calories} cal</span>
+                            <span><i class="fas fa-clock"></i> ${recipe.time} min</span>
+                            <span><i class="fas fa-users"></i> ${recipe.servings} porciones</span>
+                            <span><i class="fas fa-dollar-sign"></i> $${recipe.price.toLocaleString('es-CO')}</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-info">Ver Info Nutricional</button>
+                            <button class="btn-customize" onclick="customizeIngredients(${recipe.id})" style="background: #9b59b6; color: white; border: none; padding: 0.7rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 500; flex: 1;">
+                                <i class="fas fa-sliders-h"></i> Personalizar
+                            </button>
+                            <button class="btn-add">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function addToCart(recipeId) {
+            const recipe = allRecipes.find(r => r.id === recipeId);
+            if (!recipe) return;
+
+            cart.push({
+                id: recipe.id,
+                name: recipe.name,
+                price: recipe.price,
+                ingredients: recipe.ingredients
+            });
+
+            cartTotal += recipe.price;
+            updateCart();
+            
+            // Animación de feedback
+            const card = document.querySelector(`[data-recipe-id="${recipeId}"]`);
+            if (card) {
+                card.classList.add('added-to-cart');
+                setTimeout(() => card.classList.remove('added-to-cart'), 1000);
+            }
+        }
+
+        function updateCart() {
+            const orderItems = document.getElementById('orderItems');
+            const subtotal = document.getElementById('subtotal');
+            const total = document.getElementById('total');
+
+            if (!orderItems || !subtotal || !total) return;
+
+            if (cart.length === 0) {
+                orderItems.innerHTML = '<p class="empty-cart">Tu carrito está vacío</p>';
+            } else {
+                orderItems.innerHTML = cart.map((item, index) => 
+                    `<div class="cart-item" data-cart-index="${index}">
+                        <div class="cart-item-info">
+                            <span class="cart-item-name">${item.name}</span>
+                            <span class="cart-item-price">$${item.price.toLocaleString('es-CO')}</span>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button class="btn-remove-item" onclick="removeFromCart(${index})" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>`
+                ).join('');
+            }
+
+            const shipping = 5000;
+            const shippingElement = document.getElementById('shipping');
+            if (shippingElement) {
+                shippingElement.textContent = `$${shipping.toLocaleString('es-CO')} COP`;
+            }
+            subtotal.textContent = `$${cartTotal.toLocaleString('es-CO')} COP`;
+            total.textContent = `$${(cartTotal + shipping).toLocaleString('es-CO')} COP`;
+        }
+
+        function removeFromCart(index) {
+            if (index >= 0 && index < cart.length) {
+                cartTotal -= cart[index].price;
+                cart.splice(index, 1);
+                updateCart();
+            }
+        }
+
+        function setupModal() {
+            const modal = document.getElementById('nutritionModal');
+            const closeBtn = document.querySelector('.modal-close');
+            
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    modal.style.display = 'none';
+                });
+            }
+
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        function showNutritionModal(recipeId) {
+            const recipe = allRecipes.find(r => r.id === recipeId);
+            if (!recipe) return;
+
+            const modal = document.getElementById('nutritionModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            if (!modal || !modalContent) return;
+
+            // Usar imagen de internet
+            const recipeImage = recipe.image || getRecipeImage(recipe.category, recipe.id);
+            
+            modalContent.innerHTML = `
+                <div class="modal-recipe-header">
+                    <img src="${recipeImage}" alt="${recipe.name}" onerror="this.onerror=null; this.src='${getRecipeImage(recipe.category, 0)}';">
+                    <div>
+                        <h2>${recipe.name}</h2>
+                        <p>${recipe.description}</p>
+                    </div>
+                </div>
+                
+                <div class="modal-info-grid">
+                    <div class="modal-section">
+                        <h3><i class="fas fa-info-circle"></i> Información del Plato</h3>
+                        <ul>
+                            <li><strong>Tiempo de preparación:</strong> ${recipe.time} minutos</li>
+                            <li><strong>Porciones:</strong> ${recipe.servings}</li>
+                            <li><strong>Calorías:</strong> ${recipe.calories} cal</li>
+                            <li><strong>Precio estimado:</strong> $${recipe.price.toLocaleString('es-CO')} COP</li>
+                        </ul>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3><i class="fas fa-shopping-basket"></i> Ingredientes con Precios (COP)</h3>
+                        <ul class="ingredients-list">
+                            ${recipe.ingredients.map(ing => `
+                                <li>
+                                    <strong>${ing.name}</strong> - ${ing.amount}
+                                    <span class="ingredient-price">$${ing.price.toLocaleString('es-CO')}</span>
+                                    <small>(${ing.store})</small>
+                                </li>
+                            `).join('')}
+                            <li class="total-ingredients">
+                                <strong>Total estimado:</strong> 
+                                <span class="ingredient-price">$${recipe.price.toLocaleString('es-CO')}</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3><i class="fas fa-map-marker-alt"></i> ¿Dónde Comprar?</h3>
+                        <p>${recipe.stores}</p>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3><i class="fas fa-utensils"></i> Preparación Paso a Paso</h3>
+                        <ol class="preparation-steps">
+                            ${recipe.preparation.map(step => `<li>${step}</li>`).join('')}
+                        </ol>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3><i class="fas fa-heart"></i> Beneficios Nutricionales</h3>
+                        <ul class="benefits-list">
+                            ${recipe.benefits.map(benefit => `<li><i class="fas fa-check-circle"></i> ${benefit}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn-add-modal" onclick="addToCartFromModal(${recipe.id})">
+                        Agregar al Carrito - $${recipe.price.toLocaleString('es-CO')}
+                    </button>
+                </div>
+            `;
+
+            modal.style.display = 'block';
+        }
+
+        function addToCartFromModal(recipeId) {
+            addToCart(recipeId);
+            document.getElementById('nutritionModal').style.display = 'none';
+        }
+
+        function generateShoppingList() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío. Agrega recetas para generar la lista de mercado.');
+                return;
+            }
+
+            const shoppingListContent = document.getElementById('shoppingListContent');
+            if (!shoppingListContent) return;
+
+            // Consolidar ingredientes
+            const consolidatedIngredients = {};
+            let totalPrice = 0;
+
+            cart.forEach(item => {
+                item.ingredients.forEach(ing => {
+                    const key = ing.name.toLowerCase();
+                    if (consolidatedIngredients[key]) {
+                        consolidatedIngredients[key].amount += ` + ${ing.amount}`;
+                        consolidatedIngredients[key].price += ing.price;
+                    } else {
+                        consolidatedIngredients[key] = {
+                            name: ing.name,
+                            amount: ing.amount,
+                            price: ing.price,
+                            store: ing.store
+                        };
+                    }
+                    totalPrice += ing.price;
+                });
+            });
+
+            // Agrupar por tienda
+            const byStore = {};
+            Object.values(consolidatedIngredients).forEach(ing => {
+                const stores = ing.store.split(', ');
+                stores.forEach(store => {
+                    if (!byStore[store]) byStore[store] = [];
+                    byStore[store].push(ing);
+                });
+            });
+
+            shoppingListContent.innerHTML = `
+                <div class="shopping-list-header">
+                    <h3><i class="fas fa-list"></i> Lista de Mercado - ${cart.length} ${cart.length === 1 ? 'receta' : 'recetas'}</h3>
+                    <p class="list-total">Total estimado: <strong>$${totalPrice.toLocaleString('es-CO')}</strong></p>
+                </div>
+                
+                <div class="shopping-list-stores">
+                    ${Object.keys(byStore).map(store => `
+                        <div class="store-section">
+                            <h4><i class="fas fa-store"></i> ${store}</h4>
+                            <ul class="store-items">
+                                ${byStore[store].map(ing => `
+                                    <li>
+                                        <input type="checkbox" class="list-checkbox">
+                                        <span class="item-name">${ing.name}</span>
+                                        <span class="item-amount">${ing.amount}</span>
+                                        <span class="item-price">$${ing.price.toLocaleString('es-CO')}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div class="shopping-list-summary">
+                    <h4>Resumen</h4>
+                    <p>Total de ingredientes únicos: <strong>${Object.keys(consolidatedIngredients).length}</strong></p>
+                    <p>Total estimado: <strong>$${totalPrice.toLocaleString('es-CO')} COP</strong></p>
+                </div>
+            `;
+        }
+
+        function printShoppingList() {
+            const content = document.getElementById('shoppingListContent').innerHTML;
+            if (!content || content.includes('empty-shopping-list')) {
+                alert('Primero genera tu lista de mercado.');
+                return;
+            }
+
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Lista de Mercado - NutriVida</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; padding: 20px; }
+                            h3 { color: #2d5a27; }
+                            .store-section { margin-bottom: 30px; }
+                            .store-items { list-style: none; padding: 0; }
+                            .store-items li { padding: 5px 0; border-bottom: 1px solid #eee; }
+                        </style>
+                    </head>
+                    <body>
+                        ${content}
+                    </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function exportShoppingListPDF() {
+            alert('Función de exportar PDF próximamente disponible. Por ahora, usa la función de imprimir.');
+        }
+
+        // ========== FUNCIONES DE REGISTRO Y VALIDACIÓN ==========
+        function handleRegister(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            
+            // Limpiar errores previos
+            clearErrors();
+            
+            let hasErrors = false;
+            
+            // Validar nombre (solo letras)
+            if (!/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/.test(name)) {
+                showError('nameError', 'El nombre solo puede contener letras y espacios');
+                hasErrors = true;
+            }
+            
+            // Validar correo (debe tener @, números y letras, mínimo 8 caracteres)
+            const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (!emailRegex.test(email) || email.length < 8) {
+                showError('emailError', 'El correo debe tener @, números y letras, mínimo 8 caracteres');
+                hasErrors = true;
+            } else if (!/[0-9]/.test(email) || !/[a-zA-Z]/.test(email)) {
+                showError('emailError', 'El correo debe contener al menos un número y una letra');
+                hasErrors = true;
+            }
+            
+            // Validar teléfono (solo números)
+            if (!/^[0-9]+$/.test(phone)) {
+                showError('phoneError', 'El número de celular solo puede contener números');
+                hasErrors = true;
+            }
+            
+            // Verificar duplicados
+            if (registeredUsers.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+                showError('emailError', 'Este correo ya está registrado');
+                hasErrors = true;
+            }
+            
+            if (registeredUsers.some(u => u.phone === phone)) {
+                showError('phoneError', 'Este número de celular ya está registrado');
+                hasErrors = true;
+            }
+            
+            if (hasErrors) {
+                return;
+            }
+            
+            // Registrar usuario
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email.toLowerCase(),
+                phone: phone,
+                registrationDate: new Date().toISOString()
+            };
+            
+            registeredUsers.push(newUser);
+            localStorage.setItem('registeredUsers', JSON.stringify(registeredUsers));
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            
+            alert(`¡Bienvenido ${name}! Tu registro fue exitoso.`);
+            closeRegisterModal();
+            
+            // Si hay items en el carrito, generar factura
+            if (cart.length > 0) {
+                generateInvoice();
+            }
+        }
+        
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            if (errorElement) {
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+        }
+        
+        function clearErrors() {
+            ['nameError', 'emailError', 'phoneError'].forEach(id => {
+                const errorElement = document.getElementById(id);
+                if (errorElement) {
+                    errorElement.textContent = '';
+                    errorElement.style.display = 'none';
+                }
+            });
+        }
+        
+        function closeRegisterModal() {
+            document.getElementById('registerModal').style.display = 'none';
+            document.getElementById('registerForm').reset();
+            clearErrors();
+        }
+        
+        // ========== FUNCIÓN DE FACTURA ==========
+        function generateInvoice() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                alert('Por favor regístrate primero');
+                return;
+            }
+            
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            
+            const invoiceNumber = 'FAC-' + Date.now();
+            const invoiceDate = new Date().toLocaleDateString('es-CO', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            const subtotal = cartTotal;
+            const shipping = 5000;
+            const total = subtotal + shipping;
+            
+            const invoiceContent = document.getElementById('invoiceContent');
+            invoiceContent.innerHTML = `
+                <div class="invoice-header">
+                    <h2><i class="fas fa-receipt"></i> FACTURA DE VENTA</h2>
+                    <div class="invoice-info">
+                        <p><strong>Número de Factura:</strong> ${invoiceNumber}</p>
+                        <p><strong>Fecha:</strong> ${invoiceDate}</p>
+                    </div>
+                </div>
+                
+                <div class="invoice-customer">
+                    <h3>Datos del Cliente</h3>
+                    <p><strong>Nombre:</strong> ${currentUser.name}</p>
+                    <p><strong>Correo:</strong> ${currentUser.email}</p>
+                    <p><strong>Teléfono:</strong> ${currentUser.phone}</p>
+                </div>
+                
+                <div class="invoice-items">
+                    <h3>Detalle de Productos</h3>
+                    <table class="invoice-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Descripción</th>
+                                <th>Precio Unitario</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${cart.map((item, index) => {
+                                let row = `
+                                <tr>
+                                    <td>${index + 1}</td>
+                                    <td>
+                                        <strong>${item.name}</strong>
+                                        ${item.customized && item.ingredients ? `
+                                            <div style="margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid #eee;">
+                                                <small style="color: #666; font-weight: 600;">Ingredientes personalizados:</small>
+                                                <ul style="margin: 0.25rem 0 0 0; padding-left: 1.5rem; font-size: 0.85rem; color: #666;">
+                                                    ${item.ingredients.map(ing => `<li>${ing.name} - ${ing.amount} ($${ing.price.toLocaleString('es-CO')})</li>`).join('')}
+                                                </ul>
+                                            </div>
+                                        ` : ''}
+                                    </td>
+                                    <td>$${item.price.toLocaleString('es-CO')}</td>
+                                    <td>$${item.price.toLocaleString('es-CO')}</td>
+                                </tr>
+                            `;
+                            return row;
+                            }).join('')}
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" class="text-right"><strong>Subtotal:</strong></td>
+                                <td><strong>$${subtotal.toLocaleString('es-CO')}</strong></td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="text-right"><strong>Envío:</strong></td>
+                                <td><strong>$${shipping.toLocaleString('es-CO')}</strong></td>
+                            </tr>
+                            <tr class="total-row">
+                                <td colspan="3" class="text-right"><strong>TOTAL A PAGAR:</strong></td>
+                                <td><strong>$${total.toLocaleString('es-CO')} COP</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                
+                <div class="invoice-footer">
+                    <p><strong>Forma de Pago:</strong> Efectivo / Transferencia</p>
+                    <p><strong>Gracias por tu compra!</strong></p>
+                    <button class="btn-print-invoice" onclick="printInvoice()">
+                        <i class="fas fa-print"></i> Imprimir Factura
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('invoiceModal').style.display = 'block';
+        }
+        
+        function printInvoice() {
+            // Generar PDF usando jsPDF
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const invoiceNumber = 'FAC-' + Date.now();
+            const invoiceDate = new Date().toLocaleDateString('es-CO', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            const subtotal = cartTotal;
+            const shipping = 5000;
+            const total = subtotal + shipping;
+            
+            // Encabezado
+            doc.setFontSize(20);
+            doc.setTextColor(45, 90, 39);
+            doc.text('NUTRIVIDA', 105, 20, { align: 'center' });
+            doc.setFontSize(16);
+            doc.text('FACTURA DE VENTA', 105, 30, { align: 'center' });
+            
+            // Información de factura
+            doc.setFontSize(10);
+            doc.setTextColor(0, 0, 0);
+            doc.text(`Número de Factura: ${invoiceNumber}`, 20, 45);
+            doc.text(`Fecha: ${invoiceDate}`, 20, 52);
+            
+            // Datos del cliente
+            doc.setFontSize(12);
+            doc.setFont(undefined, 'bold');
+            doc.text('Datos del Cliente', 20, 65);
+            doc.setFont(undefined, 'normal');
+            doc.setFontSize(10);
+            doc.text(`Nombre: ${currentUser.name}`, 20, 72);
+            doc.text(`Correo: ${currentUser.email}`, 20, 79);
+            doc.text(`Teléfono: ${currentUser.phone}`, 20, 86);
+            
+            // Tabla de productos
+            let yPos = 100;
+            doc.setFontSize(12);
+            doc.setFont(undefined, 'bold');
+            doc.text('Detalle de Productos', 20, yPos);
+            yPos += 10;
+            
+            // Encabezados de tabla
+            doc.setFontSize(9);
+            doc.text('Item', 20, yPos);
+            doc.text('Descripción', 40, yPos);
+            doc.text('Precio Unitario', 130, yPos);
+            doc.text('Total', 170, yPos);
+            yPos += 5;
+            doc.line(20, yPos, 190, yPos);
+            yPos += 8;
+            
+            // Items
+            doc.setFont(undefined, 'normal');
+            cart.forEach((item, index) => {
+                if (yPos > 250) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+                doc.text((index + 1).toString(), 20, yPos);
+                doc.text(item.name.substring(0, 30), 40, yPos);
+                doc.text(`$${item.price.toLocaleString('es-CO')}`, 130, yPos);
+                doc.text(`$${item.price.toLocaleString('es-CO')}`, 170, yPos);
+                yPos += 7;
+                
+                // Si es personalizada, mostrar ingredientes
+                if (item.customized && item.ingredients) {
+                    doc.setFontSize(8);
+                    doc.setTextColor(100, 100, 100);
+                    doc.text('Ingredientes:', 45, yPos);
+                    yPos += 5;
+                    item.ingredients.forEach(ing => {
+                        if (yPos > 270) {
+                            doc.addPage();
+                            yPos = 20;
+                        }
+                        doc.text(`  • ${ing.name} - ${ing.amount} ($${ing.price.toLocaleString('es-CO')})`, 45, yPos);
+                        yPos += 4;
+                    });
+                    doc.setFontSize(9);
+                    doc.setTextColor(0, 0, 0);
+                    yPos += 3;
+                }
+            });
+            
+            yPos += 5;
+            doc.line(20, yPos, 190, yPos);
+            yPos += 10;
+            
+            // Totales
+            doc.setFont(undefined, 'bold');
+            doc.text('Subtotal:', 130, yPos);
+            doc.text(`$${subtotal.toLocaleString('es-CO')} COP`, 170, yPos);
+            yPos += 7;
+            doc.text('Envío:', 130, yPos);
+            doc.text(`$${shipping.toLocaleString('es-CO')} COP`, 170, yPos);
+            yPos += 7;
+            doc.setFontSize(12);
+            doc.text('TOTAL A PAGAR:', 130, yPos);
+            doc.text(`$${total.toLocaleString('es-CO')} COP`, 170, yPos);
+            
+            yPos += 15;
+            doc.setFontSize(10);
+            doc.setFont(undefined, 'normal');
+            doc.text('Forma de Pago: Efectivo / Transferencia', 20, yPos);
+            yPos += 10;
+            doc.text('¡Gracias por tu compra!', 105, yPos, { align: 'center' });
+            
+            // Guardar PDF
+            doc.save(`Factura_NutriVida_${invoiceNumber}.pdf`);
+        }
+        
+        // ========== FUNCIONES PARA EDITAR Y AGREGAR RECETAS ==========
+        function showAddRecipeModal() {
+            document.getElementById('recipeModalTitle').innerHTML = '<i class="fas fa-plus"></i> Agregar Nueva Receta';
+            document.getElementById('recipeForm').reset();
+            document.getElementById('recipeId').value = '';
+            document.getElementById('recipeModal').style.display = 'block';
+        }
+        
+        function editRecipe(recipeId) {
+            const recipe = allRecipes.find(r => r.id === recipeId);
+            if (!recipe) {
+                alert('Receta no encontrada');
+                return;
+            }
+            
+            document.getElementById('recipeModalTitle').innerHTML = '<i class="fas fa-edit"></i> Editar Receta';
+            document.getElementById('recipeId').value = recipe.id;
+            document.getElementById('recipeName').value = recipe.name;
+            document.getElementById('recipeDescription').value = recipe.description;
+            document.getElementById('recipeCategory').value = recipe.category;
+            
+            // Seleccionar tipos de dieta
+            const dietSelect = document.getElementById('recipeDiet');
+            Array.from(dietSelect.options).forEach(option => {
+                option.selected = recipe.diet.includes(option.value);
+            });
+            
+            document.getElementById('recipeCalories').value = recipe.calories;
+            document.getElementById('recipeTime').value = recipe.time;
+            document.getElementById('recipeServings').value = recipe.servings;
+            document.getElementById('recipePrice').value = recipe.price;
+            document.getElementById('recipeImage').value = recipe.image || '';
+            
+            // Formatear ingredientes
+            const ingredientsText = recipe.ingredients.map(ing => 
+                `${ing.name} - ${ing.amount} - $${ing.price} - ${ing.store || ''}`
+            ).join('\n');
+            document.getElementById('recipeIngredients').value = ingredientsText;
+            
+            // Formatear preparación
+            document.getElementById('recipePreparation').value = recipe.preparation.join('\n');
+            
+            // Formatear beneficios
+            document.getElementById('recipeBenefits').value = recipe.benefits ? recipe.benefits.join('\n') : '';
+            
+            document.getElementById('recipeStores').value = recipe.stores || '';
+            
+            document.getElementById('recipeModal').style.display = 'block';
+        }
+        
+        function handleRecipeSubmit(event) {
+            event.preventDefault();
+            
+            const recipeId = document.getElementById('recipeId').value;
+            const name = document.getElementById('recipeName').value.trim();
+            const description = document.getElementById('recipeDescription').value.trim();
+            const category = document.getElementById('recipeCategory').value;
+            const dietSelect = document.getElementById('recipeDiet');
+            const diet = Array.from(dietSelect.selectedOptions).map(opt => opt.value);
+            const calories = parseInt(document.getElementById('recipeCalories').value);
+            const time = parseInt(document.getElementById('recipeTime').value);
+            const servings = parseInt(document.getElementById('recipeServings').value);
+            const price = parseInt(document.getElementById('recipePrice').value);
+            const image = document.getElementById('recipeImage').value.trim();
+            const ingredientsText = document.getElementById('recipeIngredients').value.trim();
+            const preparationText = document.getElementById('recipePreparation').value.trim();
+            const benefitsText = document.getElementById('recipeBenefits').value.trim();
+            const stores = document.getElementById('recipeStores').value.trim();
+            
+            // Validaciones
+            if (!name || !description || !category || diet.length === 0) {
+                alert('Por favor completa todos los campos requeridos');
+                return;
+            }
+            
+            // Parsear ingredientes
+            const ingredients = ingredientsText.split('\n').filter(line => line.trim()).map(line => {
+                const parts = line.split(' - ');
+                return {
+                    name: parts[0]?.trim() || '',
+                    amount: parts[1]?.trim() || '',
+                    price: parseInt(parts[2]?.replace(/[^0-9]/g, '')) || 0,
+                    store: parts[3]?.trim() || ''
+                };
+            });
+            
+            // Parsear preparación
+            const preparation = preparationText.split('\n').filter(line => line.trim());
+            
+            // Parsear beneficios
+            const benefits = benefitsText ? benefitsText.split('\n').filter(line => line.trim()) : [];
+            
+            const recipeData = {
+                name,
+                description,
+                category,
+                diet,
+                calories,
+                time,
+                servings,
+                price,
+                image: image || getRecipeImage(category, allRecipes.length),
+                ingredients,
+                preparation,
+                benefits,
+                stores: stores || 'D1, Ara, Éxito, Olímpica'
+            };
+            
+            if (recipeId) {
+                // Editar receta existente
+                const index = allRecipes.findIndex(r => r.id === parseInt(recipeId));
+                if (index !== -1) {
+                    recipeData.id = parseInt(recipeId);
+                    allRecipes[index] = recipeData;
+                    alert('Receta actualizada exitosamente');
+                }
+            } else {
+                // Agregar nueva receta
+                recipeData.id = Math.max(...allRecipes.map(r => r.id), 0) + 1;
+                allRecipes.push(recipeData);
+                alert('Receta agregada exitosamente');
+            }
+            
+            // Guardar todas las recetas en localStorage (incluyendo las personalizadas)
+            localStorage.setItem('customRecipes', JSON.stringify(allRecipes));
+            
+            // Actualizar vista
+            filteredRecipes = [...allRecipes];
+            applyFilters();
+            
+            closeRecipeModal();
+        }
+        
+        function closeRecipeModal() {
+            document.getElementById('recipeModal').style.display = 'none';
+            document.getElementById('recipeForm').reset();
+        }
+        
+        // ========== SISTEMA DE PERSONALIZACIÓN DE INGREDIENTES ==========
+        
+        // Base de datos de ingredientes opcionales disponibles
+        const optionalIngredientsDatabase = [
+            { name: "Aguacate extra", amount: "1 unidad", price: 4500, store: "D1, Ara, Éxito", category: "vegetable" },
+            { name: "Queso feta", amount: "100g", price: 4800, store: "Éxito, Olímpica", category: "dairy" },
+            { name: "Aceitunas negras", amount: "50g", price: 2800, store: "Éxito, Olímpica", category: "vegetable" },
+            { name: "Nueces", amount: "30g", price: 3500, store: "Éxito, D1", category: "nuts" },
+            { name: "Almendras", amount: "30g", price: 4500, store: "D1, Éxito", category: "nuts" },
+            { name: "Semillas de chía", amount: "1 cucharada", price: 2700, store: "Éxito, tiendas naturistas", category: "seeds" },
+            { name: "Tomates cherry extra", amount: "100g", price: 1200, store: "D1, Fruver", category: "vegetable" },
+            { name: "Pepino extra", amount: "1 unidad", price: 1200, store: "D1, Ara, Éxito", category: "vegetable" },
+            { name: "Espinacas extra", amount: "100g", price: 1800, store: "Fruver, Plazas", category: "vegetable" },
+            { name: "Brócoli extra", amount: "150g", price: 1800, store: "Fruver, D1", category: "vegetable" },
+            { name: "Zanahorias extra", amount: "2 unidades", price: 1200, store: "D1, Ara, Éxito", category: "vegetable" },
+            { name: "Pimientos extra", amount: "1 unidad", price: 1800, store: "Fruver, D1", category: "vegetable" },
+            { name: "Champiñones extra", amount: "100g", price: 3500, store: "Éxito, Fruver", category: "vegetable" },
+            { name: "Queso parmesano", amount: "50g", price: 3200, store: "Éxito, Olímpica", category: "dairy" },
+            { name: "Yogur griego", amount: "100g", price: 2100, store: "Éxito, Olímpica", category: "dairy" },
+            { name: "Huevo extra", amount: "1 unidad", price: 600, store: "D1, Ara, Éxito", category: "protein" },
+            { name: "Pechuga de pollo extra", amount: "100g", price: 2600, store: "D1, Ara, Éxito", category: "protein" },
+            { name: "Salmón extra", amount: "100g", price: 5700, store: "Éxito, pescaderías", category: "protein" },
+            { name: "Atún en agua", amount: "1 lata", price: 2800, store: "D1, Ara, Éxito", category: "protein" },
+            { name: "Garbanzos cocidos", amount: "100g", price: 1800, store: "D1, Éxito", category: "legume" },
+            { name: "Frijoles negros", amount: "100g", price: 1400, store: "D1, Éxito", category: "legume" },
+            { name: "Quinoa extra", amount: "50g", price: 3400, store: "Éxito, tiendas naturistas", category: "grain" },
+            { name: "Arroz integral extra", amount: "50g", price: 1600, store: "D1, Ara, Éxito", category: "grain" },
+            { name: "Avena extra", amount: "30g", price: 1200, store: "D1, Ara, Éxito", category: "grain" }
+        ];
+        
+        let currentCustomizingRecipe = null;
+        let customizedIngredients = [];
+        let removedIngredients = [];
+        let addedIngredients = [];
+        
+        function customizeIngredients(recipeId) {
+            const recipe = allRecipes.find(r => r.id === recipeId);
+            if (!recipe) {
+                alert('Receta no encontrada');
+                return;
+            }
+            
+            currentCustomizingRecipe = recipe;
+            customizedIngredients = [...recipe.ingredients];
+            removedIngredients = [];
+            addedIngredients = [];
+            
+            // Mostrar información de la receta
+            document.getElementById('customizeRecipeName').textContent = recipe.name;
+            document.getElementById('customizeBasePrice').textContent = recipe.price.toLocaleString('es-CO');
+            document.getElementById('displayBasePrice').textContent = recipe.price.toLocaleString('es-CO');
+            
+            // Renderizar ingredientes actuales
+            renderCurrentIngredients();
+            
+            // Limpiar lista de opcionales
+            document.getElementById('optionalIngredientsList').innerHTML = '<p style="color: #999; text-align: center; padding: 1rem;">Busca ingredientes para agregar</p>';
+            
+            // Calcular precio inicial
+            updateCustomizedPrice();
+            
+            // Mostrar modal
+            document.getElementById('customizeModal').style.display = 'block';
+        }
+        
+        function renderCurrentIngredients() {
+            const container = document.getElementById('currentIngredientsList');
+            container.innerHTML = customizedIngredients.map((ing, index) => `
+                <div style="background: white; padding: 1rem; border-radius: 8px; border: 2px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="flex: 1;">
+                        <p style="margin: 0; font-weight: 600; color: #333;">${ing.name}</p>
+                        <p style="margin: 0.25rem 0 0 0; color: #666; font-size: 0.9rem;">${ing.amount} - $${ing.price.toLocaleString('es-CO')} COP</p>
+                        <p style="margin: 0.25rem 0 0 0; color: #999; font-size: 0.85rem;">${ing.store || 'D1, Ara, Éxito'}</p>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <button onclick="replaceIngredient(${index})" style="background: #3498db; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; font-size: 0.85rem;">
+                            <i class="fas fa-exchange-alt"></i> Cambiar
+                        </button>
+                        <button onclick="removeIngredient(${index})" style="background: #e74c3c; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; font-size: 0.85rem;">
+                            <i class="fas fa-times"></i> Quitar
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function removeIngredient(index) {
+            const removed = customizedIngredients.splice(index, 1)[0];
+            removedIngredients.push(removed);
+            renderCurrentIngredients();
+            updateCustomizedPrice();
+        }
+        
+        function replaceIngredient(index) {
+            const ingredientToReplace = customizedIngredients[index];
+            const searchTerm = prompt(`Buscar ingrediente para reemplazar "${ingredientToReplace.name}":`);
+            if (!searchTerm) return;
+            
+            const matches = optionalIngredientsDatabase.filter(ing => 
+                ing.name.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+            
+            if (matches.length === 0) {
+                alert('No se encontraron ingredientes con ese nombre');
+                return;
+            }
+            
+            if (matches.length === 1) {
+                customizedIngredients[index] = matches[0];
+                renderCurrentIngredients();
+                updateCustomizedPrice();
+                return;
+            }
+            
+            // Si hay múltiples coincidencias, mostrar lista
+            let options = 'Selecciona un ingrediente:\n';
+            matches.forEach((ing, i) => {
+                options += `${i + 1}. ${ing.name} - ${ing.amount} - $${ing.price.toLocaleString('es-CO')} COP\n`;
+            });
+            
+            const choice = prompt(options);
+            const selectedIndex = parseInt(choice) - 1;
+            
+            if (selectedIndex >= 0 && selectedIndex < matches.length) {
+                customizedIngredients[index] = matches[selectedIndex];
+                renderCurrentIngredients();
+                updateCustomizedPrice();
+            }
+        }
+        
+        function searchOptionalIngredients() {
+            const searchTerm = document.getElementById('searchOptionalIngredient').value.toLowerCase();
+            const container = document.getElementById('optionalIngredientsList');
+            
+            if (!searchTerm) {
+                container.innerHTML = '<p style="color: #999; text-align: center; padding: 1rem;">Ingresa un término de búsqueda</p>';
+                return;
+            }
+            
+            const matches = optionalIngredientsDatabase.filter(ing => 
+                ing.name.toLowerCase().includes(searchTerm)
+            );
+            
+            if (matches.length === 0) {
+                container.innerHTML = '<p style="color: #999; text-align: center; padding: 1rem;">No se encontraron ingredientes</p>';
+                return;
+            }
+            
+            container.innerHTML = matches.map(ing => `
+                <div style="background: white; padding: 1rem; border-radius: 8px; border: 2px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="flex: 1;">
+                        <p style="margin: 0; font-weight: 600; color: #333;">${ing.name}</p>
+                        <p style="margin: 0.25rem 0 0 0; color: #666; font-size: 0.9rem;">${ing.amount} - $${ing.price.toLocaleString('es-CO')} COP</p>
+                        <p style="margin: 0.25rem 0 0 0; color: #999; font-size: 0.85rem;">${ing.store}</p>
+                    </div>
+                    <button onclick="addOptionalIngredient('${ing.name}', '${ing.amount}', ${ing.price}, '${ing.store}')" style="background: #27ae60; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">
+                        <i class="fas fa-plus"></i> Agregar
+                    </button>
+                </div>
+            `).join('');
+        }
+        
+        function addOptionalIngredient(name, amount, price, store) {
+            const newIngredient = { name, amount, price, store };
+            customizedIngredients.push(newIngredient);
+            addedIngredients.push(newIngredient);
+            renderCurrentIngredients();
+            updateCustomizedPrice();
+            
+            // Limpiar búsqueda
+            document.getElementById('searchOptionalIngredient').value = '';
+            document.getElementById('optionalIngredientsList').innerHTML = '<p style="color: #999; text-align: center; padding: 1rem;">Busca más ingredientes para agregar</p>';
+        }
+        
+        function updateCustomizedPrice() {
+            const basePrice = currentCustomizingRecipe.price;
+            const modificationsPrice = customizedIngredients.reduce((sum, ing) => sum + ing.price, 0) - 
+                                      currentCustomizingRecipe.ingredients.reduce((sum, ing) => sum + ing.price, 0);
+            const totalPrice = basePrice + modificationsPrice;
+            
+            document.getElementById('displayModifications').textContent = 
+                (modificationsPrice >= 0 ? '+' : '') + modificationsPrice.toLocaleString('es-CO');
+            document.getElementById('displayTotalPrice').textContent = totalPrice.toLocaleString('es-CO');
+        }
+        
+        function saveCustomizedRecipe() {
+            if (!currentCustomizingRecipe) return;
+            
+            const basePrice = currentCustomizingRecipe.price;
+            const modificationsPrice = customizedIngredients.reduce((sum, ing) => sum + ing.price, 0) - 
+                                      currentCustomizingRecipe.ingredients.reduce((sum, ing) => sum + ing.price, 0);
+            const totalPrice = basePrice + modificationsPrice;
+            
+            // Crear receta personalizada (sin modificar la original)
+            const customizedRecipe = {
+                ...currentCustomizingRecipe,
+                id: currentCustomizingRecipe.id * 10000 + Date.now(), // ID único para versión personalizada
+                ingredients: [...customizedIngredients],
+                price: totalPrice,
+                customized: true,
+                originalRecipeId: currentCustomizingRecipe.id,
+                modifications: {
+                    removed: removedIngredients,
+                    added: addedIngredients
+                }
+            };
+            
+            // Agregar al carrito
+            cart.push({
+                id: customizedRecipe.id,
+                name: customizedRecipe.name + ' (Personalizada)',
+                price: totalPrice,
+                ingredients: customizedIngredients,
+                originalRecipe: currentCustomizingRecipe,
+                customized: true
+            });
+            
+            cartTotal += totalPrice;
+            updateCart();
+            closeCustomizeModal();
+            
+            alert(`Receta personalizada agregada al carrito!\nPrecio total: $${totalPrice.toLocaleString('es-CO')} COP`);
+        }
+        
+        function closeCustomizeModal() {
+            document.getElementById('customizeModal').style.display = 'none';
+            currentCustomizingRecipe = null;
+            customizedIngredients = [];
+            removedIngredients = [];
+            addedIngredients = [];
+        }
+        
+        // Agregar event listeners para cerrar modales
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cerrar modal de recetas al hacer clic fuera
+            const recipeModal = document.getElementById('recipeModal');
+            if (recipeModal) {
+                window.addEventListener('click', (e) => {
+                    if (e.target === recipeModal) {
+                        closeRecipeModal();
+                    }
+                });
+            }
+            
+            // Cerrar modal de recetas con el botón X
+            const recipeModalClose = recipeModal?.querySelector('.modal-close');
+            if (recipeModalClose) {
+                recipeModalClose.addEventListener('click', closeRecipeModal);
+            }
+        });
+        
+        function handleOrder() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                document.getElementById('registerModal').style.display = 'block';
+                return;
+            }
+            
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío. Agrega recetas para continuar.');
+                return;
+            }
+            
+            generateInvoice();
+        }
+        
+        function closeInvoiceModal() {
+            document.getElementById('invoiceModal').style.display = 'none';
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Recetas básicas si no se carga el archivo externo
+        function getBasicRecipes() {
+            return [
+                {
+                    id: 1,
+                    name: "Ensalada Mediterránea",
+                    category: "salad",
+                    diet: ["diabetic", "low-sodium"],
+                    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=250&fit=crop",
+                    description: "Tomate, pepino, aceitunas, queso feta bajo en grasa",
+                    calories: 320,
+                    time: 15,
+                    servings: 2,
+                    price: 11200,
+                    ingredients: [
+                        { name: "Tomates cherry", amount: "200g", price: 2400, store: "D1, Ara, Fruver" },
+                        { name: "Pepino", amount: "1 unidad", price: 1200, store: "D1, Ara, Éxito" }
+                    ],
+                    preparation: ["Corta los tomates", "Corta el pepino", "Mezcla todo"],
+                    benefits: ["Bajo en carbohidratos", "Rico en fibra"],
+                    stores: "D1, Ara, Éxito, Olímpica"
+                }
+                // Se cargarán más desde recipes-data.js
+            ];
+        }
+    </script>
+</body>
+</html>
